@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T11:47:32.823579+00:00",
+  "generated_at_utc": "2026-12-14T12:03:58.360667+00:00",
   "audit_version": "2.0-dual-layer",
   "note": "Raw label changes and confirmed lifecycle changes are reported separately. Descriptive audit only.",
   "files_audited": [
@@ -19,13 +19,13 @@
     },
     {
       "source_file": "eurusd_h4.csv",
-      "observations": 3982,
+      "observations": 3983,
       "first_timestamp": "2024-04-15T12:00:00+00:00",
-      "last_timestamp": "2026-12-14T08:00:00+00:00",
+      "last_timestamp": "2026-12-14T12:00:00+00:00",
       "raw_label_changes": 337,
-      "raw_changes_per_100_bars": 8.463,
+      "raw_changes_per_100_bars": 8.461,
       "confirmed_regime_changes": 124,
-      "confirmed_changes_per_100_bars": 3.114,
+      "confirmed_changes_per_100_bars": 3.113,
       "raw_label_episode_count": 338,
       "established_regime_episode_count": 125,
       "short_raw_episodes_1_to_2_bars": 192,

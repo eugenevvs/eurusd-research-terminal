@@ -1,20 +1,20 @@
 {
-  "generated_at_utc": "2026-12-14T11:47:30.417121+00:00",
-  "methodology_version": "2.0-correction-aware",
+  "generated_at_utc": "2026-12-14T12:03:54.301479+00:00",
+  "methodology_version": "2.1-cross-asset",
   "note": "Research prototype. D1 is primary; H4 is secondary confirmation. Labels are descriptive, not trading signals.",
   "methodology": {
     "trend": "SMA50/SMA200 order, SMA50 slope, DI direction and ADX >= 20",
     "correction": "Countertrend close beyond SMA50 while SMA50/SMA200 structure and slope remain intact",
     "confirmation": "Two consecutive completed bars with the same new candidate",
-    "volatility_rank": "Full rolling two-year lookback: D1 504 bars; H4 EURUSD 3024 bars; SP500 1008 bars",
+    "volatility_rank": "Full rolling two-year lookback: D1 504 bars; H4 window depends on instrument session",
     "data": "Incomplete D1/H1/H4 bars excluded"
   },
   "instruments": {
     "EURUSD": {
       "ticker": "EURUSD=X",
       "daily_rows": 1299,
-      "hourly_rows": 17188,
-      "h4_rows": 4181,
+      "hourly_rows": 17189,
+      "h4_rows": 4182,
       "d1_latest": {
         "timestamp": "2026-12-11T00:00:00+00:00",
         "close": 1.0761945247650146,
@@ -30,15 +30,15 @@
         "pending_regime": ""
       },
       "h4_latest": {
-        "timestamp": "2026-12-14T08:00:00+00:00",
-        "close": 1.0768898725509644,
+        "timestamp": "2026-12-14T12:00:00+00:00",
+        "close": 1.0758472681045532,
         "trend": "BEARISH_TREND",
         "base_candidate": "BEARISH_TREND",
         "volatility": "NORMAL",
         "momentum": "NEGATIVE",
-        "adx14": 25.527640620264346,
-        "atr_pct": 0.2722941361812262,
-        "roc20": -0.9046002384141105,
+        "adx14": 26.051679162778743,
+        "atr_pct": 0.2684780312536813,
+        "roc20": -1.011290809615073,
         "transition_state": "ESTABLISHED",
         "established_regime": "BEARISH_TREND",
         "pending_regime": ""
@@ -32332,5 +32332,101 @@
         ]
       }
     }
+  },
+  "cross_asset": {
+    "generated_at_utc": "2026-12-14T12:03:57.780307+00:00",
+    "methodology": {
+      "frequency": "D1",
+      "returns": "Close-to-close percentage returns",
+      "correlations": "Pearson correlation of daily returns, rolling 20 and 60 observations",
+      "risk_context": "SP500 and VIX 20-session direction; descriptive, not a causal signal",
+      "limitations": "Different exchange calendars; correlations use common dates only. Yahoo Finance data is indicative and may be revised."
+    },
+    "summary": {
+      "usd_context": "USD_STRENGTHENING",
+      "risk_appetite": "RISK_OFF",
+      "european_equity_context": "BEARISH"
+    },
+    "instruments": {
+      "DXY": {
+        "ticker": "DX-Y.NYB",
+        "role": "USD strength proxy",
+        "latest": {
+          "timestamp": "2026-12-11T00:00:00+00:00",
+          "close": 105.51,
+          "return_1d_pct": -0.15141,
+          "return_20d_pct": 2.26811,
+          "return_60d_pct": 5.27839,
+          "volatility_20d": 0.31759,
+          "direction_20d": "POSITIVE",
+          "trend_context": "BULLISH"
+        }
+      },
+      "SP500": {
+        "ticker": "^GSPC",
+        "role": "US equity risk appetite",
+        "latest": {
+          "timestamp": "2026-12-11T00:00:00+00:00",
+          "close": 7066.16992,
+          "return_1d_pct": 0.27815,
+          "return_20d_pct": -6.93101,
+          "return_60d_pct": -7.48374,
+          "volatility_20d": 1.75693,
+          "direction_20d": "NEGATIVE",
+          "trend_context": "BEARISH"
+        }
+      },
+      "VIX": {
+        "ticker": "^VIX",
+        "role": "US equity implied volatility / stress",
+        "latest": {
+          "timestamp": "2026-12-11T00:00:00+00:00",
+          "close": 23.25,
+          "return_1d_pct": -11.36104,
+          "return_20d_pct": 20.46633,
+          "return_60d_pct": 56.98852,
+          "volatility_20d": 13.97906,
+          "direction_20d": "POSITIVE",
+          "trend_context": "MIXED"
+        }
+      },
+      "DAX": {
+        "ticker": "^GDAXI",
+        "role": "European equity confirmation",
+        "latest": {
+          "timestamp": "2026-12-11T00:00:00+00:00",
+          "close": 25315.59961,
+          "return_1d_pct": -1.13045,
+          "return_20d_pct": -5.36206,
+          "return_60d_pct": 0.0456,
+          "volatility_20d": 1.28442,
+          "direction_20d": "NEGATIVE",
+          "trend_context": "BEARISH"
+        }
+      }
+    },
+    "eurusd_correlations": {
+      "DXY": {
+        "observations": 1254,
+        "correlation_20d": 0.269,
+        "correlation_60d": 0.2265
+      },
+      "SP500": {
+        "observations": 1252,
+        "correlation_20d": -0.0442,
+        "correlation_60d": -0.1911
+      },
+      "VIX": {
+        "observations": 1255,
+        "correlation_20d": 0.2044,
+        "correlation_60d": 0.2522
+      },
+      "DAX": {
+        "observations": 1273,
+        "correlation_20d": 0.0921,
+        "correlation_60d": -0.0254
+      }
+    },
+    "data_errors": {}
   }
 }
