@@ -101,6 +101,17 @@ header{gap:12px}
 .macro-value-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .macro-value-wrap strong{font-weight:600;color:var(--amber)}
 .macro-meta{font-size:9px;color:var(--muted);font-weight:400}
+
+.technical-panel{min-width:0}
+.technical-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.technical-head h3{margin:0}
+.technical-date,.technical-foot{font-size:10px;color:var(--muted);line-height:1.6}
+.technical-panel .metric-row{align-items:flex-start}
+.technical-panel .metric-row strong,.technical-stack{color:var(--amber);font-weight:600;text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.technical-stack{max-width:60%;line-height:1.5}
+.technical-foot{margin-top:10px}
+@media(max-width:700px){.technical-stack{max-width:58%;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -291,16 +302,58 @@ header{gap:12px}
 
 <section id="technical">
   <div class="section-title">06 / Technical analysis</div>
-  <div class="panel">
-    <h3>Indicator library</h3>
-    <div class="metric-row"><span>SMA 20 / 50 / 90</span><span>Awaiting calculation</span></div>
-    <div class="metric-row"><span>Bollinger Bands</span><span>Awaiting calculation</span></div>
-    <div class="metric-row"><span>ATR — Average True Range</span><span>Awaiting calculation</span></div>
-    <div class="metric-row"><span>ADX — Trend strength</span><span>Awaiting calculation</span></div>
-    <div class="metric-row"><span>Stochastic Oscillator</span><span>Awaiting calculation</span></div>
-    <div class="metric-row"><span>Rainbow structure</span><span>Awaiting calculation</span></div>
-    <p>Indicators will be evaluated as evidence about market conditions. No indicator will be treated as an independent buy or sell signal by default.</p>
+  <div class="topline">
+    <div>
+      <h1 style="font-size:18px" id="technical-heading">Technical indicator dashboard</h1>
+      <div class="subtitle" id="technical-updated">Loading completed D1 and H4 observations…</div>
+    </div>
+    <div class="tag" id="technical-status">LOADING</div>
   </div>
+
+  <div class="two">
+    <div class="panel technical-panel">
+      <div class="technical-head"><h3>D1 · Daily</h3><span class="technical-date" id="technical-d1-date">—</span></div>
+      <div class="metric-row"><span>Close</span><strong id="technical-d1-close">—</strong></div>
+      <div class="metric-row"><span>SMA 20 / 50 / 90</span><span class="technical-stack" id="technical-d1-sma">—</span></div>
+      <div class="metric-row"><span>SMA structure</span><strong id="technical-d1-structure">—</strong></div>
+      <div class="metric-row"><span>Bollinger upper / middle / lower</span><span class="technical-stack" id="technical-d1-bb">—</span></div>
+      <div class="metric-row"><span>BB width</span><strong id="technical-d1-bb-width">—</strong></div>
+      <div class="metric-row"><span>BB %B</span><strong id="technical-d1-bb-percent">—</strong></div>
+      <div class="metric-row"><span>ATR (14)</span><strong id="technical-d1-atr">—</strong></div>
+      <div class="metric-row"><span>ATR (% of close)</span><strong id="technical-d1-atr-pct">—</strong></div>
+      <div class="metric-row"><span>ADX (14)</span><strong id="technical-d1-adx">—</strong></div>
+      <div class="metric-row"><span>+DI / −DI</span><strong id="technical-d1-di">—</strong></div>
+      <div class="metric-row"><span>ADX state</span><strong id="technical-d1-adx-state">—</strong></div>
+      <div class="metric-row"><span>Stochastic %K / %D</span><strong id="technical-d1-stoch">—</strong></div>
+      <div class="metric-row"><span>Stochastic zone</span><strong id="technical-d1-stoch-zone">—</strong></div>
+      <div class="technical-foot" id="technical-d1-bars">—</div>
+    </div>
+
+    <div class="panel technical-panel">
+      <div class="technical-head"><h3>H4 · Four-hour</h3><span class="technical-date" id="technical-h4-date">—</span></div>
+      <div class="metric-row"><span>Close</span><strong id="technical-h4-close">—</strong></div>
+      <div class="metric-row"><span>SMA 20 / 50 / 90</span><span class="technical-stack" id="technical-h4-sma">—</span></div>
+      <div class="metric-row"><span>SMA structure</span><strong id="technical-h4-structure">—</strong></div>
+      <div class="metric-row"><span>Bollinger upper / middle / lower</span><span class="technical-stack" id="technical-h4-bb">—</span></div>
+      <div class="metric-row"><span>BB width</span><strong id="technical-h4-bb-width">—</strong></div>
+      <div class="metric-row"><span>BB %B</span><strong id="technical-h4-bb-percent">—</strong></div>
+      <div class="metric-row"><span>ATR (14)</span><strong id="technical-h4-atr">—</strong></div>
+      <div class="metric-row"><span>ATR (% of close)</span><strong id="technical-h4-atr-pct">—</strong></div>
+      <div class="metric-row"><span>ADX (14)</span><strong id="technical-h4-adx">—</strong></div>
+      <div class="metric-row"><span>+DI / −DI</span><strong id="technical-h4-di">—</strong></div>
+      <div class="metric-row"><span>ADX state</span><strong id="technical-h4-adx-state">—</strong></div>
+      <div class="metric-row"><span>Stochastic %K / %D</span><strong id="technical-h4-stoch">—</strong></div>
+      <div class="metric-row"><span>Stochastic zone</span><strong id="technical-h4-stoch-zone">—</strong></div>
+      <div class="technical-foot" id="technical-h4-bars">—</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Rainbow structure</h3>
+    <div class="metric-row"><span>TK Rainbow</span><strong id="technical-rainbow-status">—</strong></div>
+    <p id="technical-rainbow-note">The proprietary TK Rainbow formula has not yet been specified or validated. No substitute indicator is displayed as TK Rainbow.</p>
+  </div>
+  <div class="technical-foot" id="technical-method">Only completed D1 and H4 bars are used. Indicators describe market conditions; they do not generate independent buy or sell signals.</div>
 </section>
 
 <section id="exposure">
@@ -658,7 +711,35 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
     "Secondary timeframe confirmation":"Подтверждение на младшем таймфрейме",
     "Relative macro factors · US minus Euro Area":"Относительные макрофакторы · США минус еврозона",
     "Interpretation and limitations":"Интерпретация и ограничения",
-    "Research limitation:":"Ограничение исследования:"
+    "Research limitation:":"Ограничение исследования:",
+    "06 / Technical analysis":"06 / Технический анализ",
+    "Technical indicator dashboard":"Панель технических индикаторов",
+    "Loading completed D1 and H4 observations…":"Загрузка завершённых наблюдений D1 и H4…",
+    "D1 · Daily":"D1 · Дневной",
+    "H4 · Four-hour":"H4 · Четырёхчасовой",
+    "Close":"Цена закрытия",
+    "SMA 20 / 50 / 90":"SMA 20 / 50 / 90",
+    "SMA structure":"Структура SMA",
+    "Bollinger upper / middle / lower":"Верхняя / средняя / нижняя Bollinger",
+    "BB width":"Ширина Bollinger",
+    "BB %B":"Положение цены в Bollinger (%B)",
+    "ATR (14)":"ATR (14)",
+    "ATR (% of close)":"ATR (% от цены закрытия)",
+    "ADX (14)":"ADX (14)",
+    "+DI / −DI":"+DI / −DI",
+    "ADX state":"Состояние ADX",
+    "Stochastic %K / %D":"Stochastic %K / %D",
+    "Stochastic zone":"Зона Stochastic",
+    "Completed bars used: ":"Использовано завершённых баров: ",
+    "Updated: ":"Обновлено: ",
+    "Latest completed bars":"Последние завершённые бары",
+    "Daily":"Дневной",
+    "Four-hour":"Четырёхчасовой",
+    "Indicator library":"Библиотека индикаторов",
+    "Rainbow structure":"Структура Rainbow",
+    "TK Rainbow":"TK Rainbow",
+    "The proprietary TK Rainbow formula has not yet been specified or validated. No substitute indicator is displayed as TK Rainbow.":"Формула TK Rainbow пока не определена и не проверена. Вместо неё не отображается другой индикатор.",
+    "Only completed D1 and H4 bars are used. Indicators describe market conditions; they do not generate independent buy or sell signals.":"Используются только завершённые бары D1 и H4. Индикаторы описывают состояние рынка и не генерируют самостоятельные сигналы на покупку или продажу."
   };
 
   function text(id, value) {
@@ -782,6 +863,92 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
   }
   window.addEventListener('terminal-language-change', loadDivergence);
   loadDivergence();
+})();
+</script>
+
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const tr = (en, ru) => document.documentElement.lang === "ru" ? ru : en;
+  const number = (v, digits=5) => v === null || v === undefined || !Number.isFinite(Number(v)) ? "—" : Number(v).toFixed(digits);
+  const percent = (v, digits=2) => v === null || v === undefined || !Number.isFinite(Number(v)) ? "—" : `${Number(v).toFixed(digits)}%`;
+  const set = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+  const stateText = value => {
+    const map = {
+      BEARISH_STACK:["Bearish stack","Медвежья структура"],
+      BULLISH_STACK:["Bullish stack","Бычья структура"],
+      MIXED:["Mixed","Смешанная"],
+      STRONG_TREND:["Strong trend","Сильный тренд"],
+      TRENDING:["Trending","Трендовый режим"],
+      WEAK_OR_RANGE:["Weak trend / range","Слабый тренд / диапазон"],
+      OVERBOUGHT:["Overbought","Перекупленность"],
+      OVERSOLD:["Oversold","Перепроданность"],
+      MID_RANGE:["Mid-range","Средняя зона"],
+      NOT_CALCULATED:["Not calculated","Не рассчитан"]
+    };
+    const item = map[value];
+    return item ? item[document.documentElement.lang === "ru" ? 1 : 0] : (value || "—");
+  };
+
+  function renderTimeframe(tf, data) {
+    const prefix = `technical-${tf.toLowerCase()}-`;
+    const ma = data.moving_averages || {};
+    const bb = data.bollinger || {};
+    const atr = data.atr || {};
+    const adx = data.adx || {};
+    const stoch = data.stochastic || {};
+
+    set(prefix+"date", data.timestamp || "—");
+    set(prefix+"close", number(data.close, 5));
+    set(prefix+"sma", `${number(ma.sma20,5)} / ${number(ma.sma50,5)} / ${number(ma.sma90,5)}`);
+    set(prefix+"structure", stateText(ma.structure));
+    set(prefix+"bb", `${number(bb.upper,5)} / ${number(bb.middle,5)} / ${number(bb.lower,5)}`);
+    set(prefix+"bb-width", percent(bb.width_pct, 3));
+    set(prefix+"bb-percent", number(bb.percent_b, 3));
+    set(prefix+"atr", number(atr.value, 6));
+    set(prefix+"atr-pct", percent(atr.percent, 3));
+    set(prefix+"adx", number(adx.value, 2));
+    set(prefix+"di", `${number(adx.plus_di,2)} / ${number(adx.minus_di,2)}`);
+    set(prefix+"adx-state", stateText(adx.state));
+    set(prefix+"stoch", `${number(stoch.k,2)} / ${number(stoch.d,2)}`);
+    set(prefix+"stoch-zone", stateText(stoch.zone));
+    set(prefix+"bars", tr("Completed bars used: ","Использовано завершённых баров: ")+(data.bars_used ?? "—"));
+  }
+
+  async function loadTechnical() {
+    try {
+      const response = await fetch("./public_data/latest_technical_analysis.json?ts="+Date.now(), {cache:"no-store"});
+      if (!response.ok) throw new Error("HTTP "+response.status);
+      const data = await response.json();
+      if (data.status !== "OK" || !data.timeframes?.D1 || !data.timeframes?.H4) {
+        throw new Error("Technical data is incomplete");
+      }
+      renderTimeframe("D1", data.timeframes.D1);
+      renderTimeframe("H4", data.timeframes.H4);
+
+      const generated = data.generated_at_utc || "—";
+      set("technical-updated", tr("Updated: ","Обновлено: ")+generated+" · "+tr("Latest completed bars","Последние завершённые бары"));
+      set("technical-status", data.status);
+      const rainbow = data.rainbow || {};
+      set("technical-rainbow-status", stateText(rainbow.status || "NOT_CALCULATED"));
+      set("technical-rainbow-note", tr(
+        "The proprietary TK Rainbow formula has not yet been specified or validated. No substitute indicator is displayed as TK Rainbow.",
+        "Формула TK Rainbow пока не определена и не проверена. Вместо неё не отображается другой индикатор."
+      ));
+      set("technical-method", tr(
+        "Only completed D1 and H4 bars are used. Indicators describe market conditions; they do not generate independent buy or sell signals.",
+        "Используются только завершённые бары D1 и H4. Индикаторы описывают состояние рынка и не генерируют самостоятельные сигналы на покупку или продажу."
+      ));
+    } catch (error) {
+      set("technical-status", "ERROR");
+      set("technical-updated", tr("Technical data unavailable: ","Технические данные недоступны: ")+error.message);
+      set("technical-rainbow-status", stateText("NOT_CALCULATED"));
+    }
+  }
+
+  window.addEventListener("terminal-language-change", loadTechnical);
+  loadTechnical();
 })();
 </script>
 
