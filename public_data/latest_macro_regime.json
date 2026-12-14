@@ -1,0 +1,95 @@
+{
+  "generated_at_utc": "2026-12-14T13:28:54.384110+00:00",
+  "version": "1.0",
+  "frequency": "monthly_or_policy_update",
+  "status": "PARTIAL",
+  "regions": {
+    "US": {
+      "policy_rate": {
+        "label": "Fed funds effective rate",
+        "provider": "FRED",
+        "series_id": "FEDFUNDS",
+        "value": null,
+        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
+      },
+      "inflation_yoy": {
+        "label": "US CPI YoY",
+        "provider": "FRED",
+        "series_id": "CPIAUCSL",
+        "value": null,
+        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
+      },
+      "unemployment": {
+        "label": "US unemployment rate",
+        "provider": "FRED",
+        "series_id": "UNRATE",
+        "value": null,
+        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
+      },
+      "industrial_production_yoy": {
+        "label": "US industrial production YoY",
+        "provider": "FRED",
+        "series_id": "INDPRO",
+        "value": null,
+        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
+      }
+    },
+    "EA": {
+      "policy_rate": {
+        "label": "ECB main refinancing operations rate",
+        "provider": "ECB",
+        "series_id": "FM.B.U2.EUR.4F.KR.MRR_FR.LEV",
+        "value": null,
+        "error": "HTTPError: 400 Client Error: Bad Request for url: https://data-api.ecb.europa.eu/service/data/FM.B.U2.EUR.4F.KR.MRR_FR.LEV?format=csvdata&startPeriod=1999-01"
+      },
+      "inflation_yoy": {
+        "label": "Euro area HICP annual rate",
+        "provider": "Eurostat",
+        "series_id": "prc_hicp_manr",
+        "observation_period": "2025-12-01",
+        "value": 2.0,
+        "unit": "percent",
+        "availability_date_estimate": "2026-01-18",
+        "availability_date_type": "estimated_conservative_lag",
+        "vintage_verified": false
+      },
+      "unemployment": {
+        "label": "Euro area unemployment rate",
+        "provider": "Eurostat",
+        "series_id": "une_rt_m",
+        "value": null,
+        "error": "ValueError: Eurostat returned 0 series; expected 1"
+      },
+      "industrial_production_yoy": {
+        "label": "Euro area industrial production index",
+        "provider": "Eurostat",
+        "series_id": "sts_inpr_m",
+        "observation_period": "2026-09-01",
+        "value": 97.6,
+        "unit": "percent",
+        "availability_date_estimate": "2026-11-14",
+        "availability_date_type": "estimated_conservative_lag",
+        "vintage_verified": false
+      }
+    }
+  },
+  "comparisons": {
+    "policy_rate_differential_us_minus_ea_pct": null
+  },
+  "methodology": {
+    "policy_rates": "US effective federal funds rate; ECB main refinancing operations rate",
+    "inflation": "US CPI and euro-area HICP annual percentage change",
+    "growth": "Industrial production annual change where calculated; unemployment rate",
+    "publication_timing": "Estimated conservative lag, not official release timestamp",
+    "vintages": "Not verified; current revised histories are not point-in-time backtest inputs",
+    "interpretation": "Descriptive macro context only; not a trading signal"
+  },
+  "data_errors": {
+    "US.policy_rate": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+    "US.inflation_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+    "US.unemployment": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+    "US.industrial_production_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
+    "EA.policy_rate": "HTTPError: 400 Client Error: Bad Request for url: https://data-api.ecb.europa.eu/service/data/FM.B.U2.EUR.4F.KR.MRR_FR.LEV?format=csvdata&startPeriod=1999-01",
+    "EA.unemployment": "ValueError: Eurostat returned 0 series; expected 1"
+  }
+}
