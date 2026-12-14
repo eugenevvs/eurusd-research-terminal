@@ -1,0 +1,98 @@
+{
+  "generated_at_utc": "2026-12-14T15:58:24.501567+00:00",
+  "version": "1.0",
+  "instrument": "EURUSD",
+  "status": "OK",
+  "scope": "LATEST_COMPLETED_BARS",
+  "timeframes": {
+    "D1": {
+      "timestamp": "2026-12-11T00:00:00+00:00",
+      "bars_used": 1299,
+      "close": 1.076195,
+      "moving_averages": {
+        "sma20": 1.091434,
+        "sma50": 1.108182,
+        "sma90": 1.128677,
+        "structure": "BEARISH_STACK"
+      },
+      "bollinger": {
+        "period": 20,
+        "std_dev": 2.0,
+        "middle": 1.091434,
+        "upper": 1.105576,
+        "lower": 1.077292,
+        "width_pct": 2.59151,
+        "percent_b": -0.038785
+      },
+      "atr": {
+        "period": 14,
+        "value": 0.007308,
+        "percent": 0.679081
+      },
+      "adx": {
+        "period": 14,
+        "value": 46.237413,
+        "plus_di": 7.041438,
+        "minus_di": 27.283387,
+        "state": "STRONG_TREND"
+      },
+      "stochastic": {
+        "parameters": "14,3,3",
+        "k": 27.547187,
+        "d": 31.933436,
+        "zone": "MID_RANGE"
+      }
+    },
+    "H4": {
+      "timestamp": "2026-12-14T12:00:00+00:00",
+      "bars_used": 4182,
+      "close": 1.075847,
+      "moving_averages": {
+        "sma20": 1.082549,
+        "sma50": 1.083786,
+        "sma90": 1.088344,
+        "structure": "BEARISH_STACK"
+      },
+      "bollinger": {
+        "period": 20,
+        "std_dev": 2.0,
+        "middle": 1.082549,
+        "upper": 1.092402,
+        "lower": 1.072696,
+        "width_pct": 1.82035,
+        "percent_b": 0.159927
+      },
+      "atr": {
+        "period": 14,
+        "value": 0.002888,
+        "percent": 0.268478
+      },
+      "adx": {
+        "period": 14,
+        "value": 26.051679,
+        "plus_di": 17.90115,
+        "minus_di": 35.427014,
+        "state": "STRONG_TREND"
+      },
+      "stochastic": {
+        "parameters": "14,3,3",
+        "k": 10.644821,
+        "d": 15.724075,
+        "zone": "OVERSOLD"
+      }
+    }
+  },
+  "rainbow": {
+    "status": "NOT_CALCULATED",
+    "reason": "The proprietary TK Rainbow calculation has not been specified or validated. No substitute ribbon is presented as TK Rainbow."
+  },
+  "methodology": {
+    "sma": "Simple moving averages of close: 20, 50 and 90 bars.",
+    "bollinger": "20-period simple moving average +/- 2 population standard deviations.",
+    "atr": "14-period Wilder-smoothed true range.",
+    "adx": "14-period Wilder directional movement; +DI, -DI and ADX.",
+    "stochastic": "14,3,3 stochastic oscillator.",
+    "bar_policy": "Only completed D1 and H4 bars supplied by the existing data pipeline are used.",
+    "interpretation": "Descriptive technical context only; indicators do not generate or execute trading signals."
+  }
+}
