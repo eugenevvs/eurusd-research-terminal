@@ -121,6 +121,7 @@ header{gap:12px}
     <a href="#macro">Macro Analysis</a>
     <a href="#divergence">Macro-Market Divergence</a>
     <a href="#regime">Market Regime</a>
+    <a href="#cross-asset">Cross-Asset Confirmation</a>
     <a href="#technical">Technical Analysis</a>
     <a href="#exposure">Exposure Management</a>
     <a href="#methodology">Methodology</a>
@@ -218,6 +219,7 @@ header{gap:12px}
   <div class="grid">
     <div class="card"><div class="card-label">MACRO EUR/USD BIAS</div><div class="pending" id="divergence-macro-bias">—</div><div class="note" id="divergence-score">Directional macro score</div></div>
     <div class="card"><div class="card-label">MARKET D1 REGIME</div><div class="pending" id="divergence-market-regime">—</div><div class="note" id="divergence-market-date">Latest completed D1 observation</div></div>
+    <div class="card"><div class="card-label">H4 CONFIRMATION</div><div class="pending" id="divergence-h4-regime">—</div><div class="note" id="divergence-h4-date">Secondary timeframe confirmation</div></div>
     <div class="card"><div class="card-label">RELATIONSHIP</div><div class="pending" id="divergence-relationship">—</div><div class="note" id="divergence-summary">—</div></div>
   </div>
   <div class="panel">
@@ -232,7 +234,7 @@ header{gap:12px}
 </section>
 
 <section id="regime">
-  <div class="section-title">03 / Market regime detection</div>
+  <div class="section-title">04 / Market regime detection</div>
   <div class="grid">
     <div class="card">
       <div class="card-label">TREND STATE</div>
@@ -264,7 +266,7 @@ header{gap:12px}
 
 
 <section id="cross-asset">
-  <div class="section-title">04 / Cross-asset confirmation</div>
+  <div class="section-title">05 / Cross-asset confirmation</div>
   <div class="topline">
     <div><h1 style="font-size:18px">Intermarket environment</h1>
     <div class="subtitle" id="cross-updated">Loading latest daily observations…</div></div>
@@ -288,7 +290,7 @@ header{gap:12px}
 </section>
 
 <section id="technical">
-  <div class="section-title">05 / Technical analysis</div>
+  <div class="section-title">06 / Technical analysis</div>
   <div class="panel">
     <h3>Indicator library</h3>
     <div class="metric-row"><span>SMA 20 / 50 / 90</span><span>Awaiting calculation</span></div>
@@ -302,7 +304,7 @@ header{gap:12px}
 </section>
 
 <section id="exposure">
-  <div class="section-title">06 / Exposure management</div>
+  <div class="section-title">07 / Exposure management</div>
   <div class="grid">
     <div class="card">
       <div class="card-label">GROSS EXPOSURE</div>
@@ -333,7 +335,7 @@ header{gap:12px}
 </section>
 
 <section id="methodology">
-  <div class="section-title">07 / Methodology & metric documentation</div>
+  <div class="section-title">08 / Methodology & metric documentation</div>
   <div class="panel">
     <h3>How to interpret the terminal</h3>
     <p>Every metric will have a definition, calculation method, data source, observation frequency, interpretation and limitations. The documentation below establishes the initial definitions.</p>
@@ -418,7 +420,7 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
   const translations = {
     "RESEARCH ENVIRONMENT / AUTOMATED DATA":"ИССЛЕДОВАТЕЛЬСКАЯ СРЕДА / АВТОМАТИЧЕСКИЕ ДАННЫЕ",
     "RESEARCH MODULES":"ИССЛЕДОВАТЕЛЬСКИЕ МОДУЛИ",
-    "Overview":"Обзор","Macro Analysis":"Макроанализ","Market Regime":"Рыночный режим",
+    "Overview":"Обзор","Macro Analysis":"Макроанализ","Macro-Market Divergence":"Макроэкономическое расхождение","Market Regime":"Рыночный режим","Cross-Asset Confirmation":"Межрыночное подтверждение",
     "Cross-Asset":"Межрыночный анализ","Technical Analysis":"Технический анализ",
     "Exposure Management":"Управление экспозицией","Methodology":"Методология",
     "EUR/USD Research Dashboard":"Аналитическая панель EUR/USD",
@@ -559,6 +561,7 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
       el.textContent = ru ? el.dataset.i18nRu : el.dataset.i18nEn;
     });
     localStorage.setItem("eurusd-terminal-lang", lang);
+    window.dispatchEvent(new Event("terminal-language-change"));
   }
   document.getElementById("lang-en").addEventListener("click",()=>{lang="en";translatePage();});
   document.getElementById("lang-ru").addEventListener("click",()=>{lang="ru";translatePage();});
@@ -642,7 +645,20 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
     "Observation":"Наблюдение",
     "Source":"Источник",
     "Macro data loaded. Values are descriptive context, not trading signals.":"Макроданные загружены. Значения являются аналитическим контекстом, а не торговыми сигналами.",
-    "Historical vintages are not verified.":"Исторические версии данных не проверены."
+    "Historical vintages are not verified.":"Исторические версии данных не проверены.",
+    "MACRO-MARKET DIVERGENCE":"МАКРОЭКОНОМИЧЕСКОЕ РАСХОЖДЕНИЕ",
+    "Macro-market alignment":"Соответствие макроэкономики и рынка",
+    "Loading current comparison…":"Загрузка текущего сравнения…",
+    "MACRO EUR/USD BIAS":"МАКРОУКЛОН EUR/USD",
+    "MARKET D1 REGIME":"РЫНОЧНЫЙ РЕЖИМ D1",
+    "H4 CONFIRMATION":"ПОДТВЕРЖДЕНИЕ H4",
+    "RELATIONSHIP":"СООТНОШЕНИЕ",
+    "Directional macro score":"Направленная макрооценка",
+    "Latest completed D1 observation":"Последнее завершённое наблюдение D1",
+    "Secondary timeframe confirmation":"Подтверждение на младшем таймфрейме",
+    "Relative macro factors · US minus Euro Area":"Относительные макрофакторы · США минус еврозона",
+    "Interpretation and limitations":"Интерпретация и ограничения",
+    "Research limitation:":"Ограничение исследования:"
   };
 
   function text(id, value) {
@@ -752,7 +768,9 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
       document.getElementById('divergence-macro-bias').textContent = translate(macro.eurusd_bias || macro.usd_bias || 'UNAVAILABLE');
       document.getElementById('divergence-score').textContent = (ru?'Оценка USD: ':'USD score: ')+(macro.usd_score ?? '—')+'/100';
       document.getElementById('divergence-market-regime').textContent = translate(market.regime || 'UNAVAILABLE');
-      document.getElementById('divergence-market-date').textContent = (ru?'D1: ':'D1: ')+(market.timestamp||'—')+' · H4: '+translate(market.h4_confirmation||'—');
+      document.getElementById('divergence-market-date').textContent = (ru?'Наблюдение D1: ':'D1 observation: ')+(market.timestamp||'—');
+      document.getElementById('divergence-h4-regime').textContent = translate(market.h4_confirmation || 'UNAVAILABLE');
+      document.getElementById('divergence-h4-date').textContent = (ru?'Наблюдение H4: ':'H4 observation: ')+(market.h4_timestamp||'—');
       document.getElementById('divergence-relationship').textContent = translate(assess.relationship || 'UNAVAILABLE');
       document.getElementById('divergence-summary').textContent = ru ? ({ALIGNED:'Макроэкономический уклон и D1 указывают в одну сторону.',DIVERGENCE:'Макроэкономический уклон и D1 указывают в противоположные стороны.',NO_DIRECTIONAL_COMPARISON:'Недостаточно направленного согласия для оценки.'}[assess.relationship] || assess.summary || '—') : (assess.summary || '—');
       document.getElementById('divergence-factors').innerHTML = Object.entries(macro.factors||{}).map(([key,v])=>`<div class="metric-row"><span>${labels[key]||key}</span><span class="macro-value-wrap"><strong>${fmt(v.us_minus_ea)}</strong><small class="macro-meta">${translate(v.status||'UNAVAILABLE')}</small></span></div>`).join('');
@@ -762,6 +780,7 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
       document.getElementById('divergence-updated').textContent='Macro-market data unavailable: '+e.message;
     }
   }
+  window.addEventListener('terminal-language-change', loadDivergence);
   loadDivergence();
 })();
 </script>
