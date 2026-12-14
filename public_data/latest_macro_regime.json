@@ -1,16 +1,20 @@
 {
-  "generated_at_utc": "2026-12-14T15:03:17.180633+00:00",
+  "generated_at_utc": "2026-12-14T15:19:40.351351+00:00",
   "version": "1.0",
   "frequency": "monthly_or_policy_update",
-  "status": "PARTIAL",
+  "status": "OK",
   "regions": {
     "US": {
       "policy_rate": {
         "label": "Fed funds effective rate",
         "provider": "Federal Reserve H.15",
         "series_id": "Federal funds (effective)",
-        "value": null,
-        "error": "ImportError: `Import lxml` failed.  Use pip, conda, or your preferred package management tool to install the lxml package."
+        "observation_period": "2026-12-10",
+        "value": 4.14,
+        "unit": "percent",
+        "availability_date_estimate": "2026-12-11",
+        "availability_date_type": "estimated_conservative_lag",
+        "vintage_verified": false
       },
       "inflation_yoy": {
         "label": "US CPI YoY",
@@ -94,7 +98,7 @@
     }
   },
   "comparisons": {
-    "policy_rate_differential_us_minus_ea_pct": null
+    "policy_rate_differential_us_minus_ea_pct": 1.49
   },
   "methodology": {
     "policy_rates": "US effective federal funds rate from Federal Reserve H.15; ECB main refinancing operations rate",
@@ -104,7 +108,5 @@
     "vintages": "Not verified; current revised histories are not point-in-time backtest inputs",
     "interpretation": "Descriptive macro context only; not a trading signal"
   },
-  "data_errors": {
-    "US.policy_rate": "ImportError: `Import lxml` failed.  Use pip, conda, or your preferred package management tool to install the lxml package."
-  }
+  "data_errors": {}
 }
