@@ -44,7 +44,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add data/market data/regime_history data/audit public_data/latest_analysis.json public_data/latest_technical_analysis.json
+          git add -A -- data/market data/regime_history data/audit public_data/latest_analysis.json public_data/latest_technical_analysis.json
 
           if git diff --cached --quiet; then
             echo "No changes to save"
@@ -58,7 +58,7 @@ jobs:
 
             git fetch origin main
 
-            if ! git rebase origin/main; then
+            if ! git -c rebase.autoStash=true rebase origin/main; then
               git rebase --abort || true
               echo "Rebase failed on attempt $attempt"
 
