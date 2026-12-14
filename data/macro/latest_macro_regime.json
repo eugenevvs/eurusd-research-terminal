@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T14:24:56.765981+00:00",
+  "generated_at_utc": "2026-12-14T14:42:37.805879+00:00",
   "version": "1.0",
   "frequency": "monthly_or_policy_update",
   "status": "PARTIAL",
@@ -39,8 +39,12 @@
         "label": "ECB main refinancing operations rate",
         "provider": "ECB",
         "series_id": "FM.D.U2.EUR.4F.KR.MRR_FR.LEV",
-        "value": null,
-        "error": "ReadTimeout: HTTPSConnectionPool(host='data-api.ecb.europa.eu', port=443): Read timed out. (read timeout=40)"
+        "observation_period": "2026-12-14",
+        "value": 2.65,
+        "unit": "percent",
+        "availability_date_estimate": "2026-12-14",
+        "availability_date_type": "estimated_conservative_lag",
+        "vintage_verified": false
       },
       "inflation_yoy": {
         "label": "Euro area HICP annual rate",
@@ -92,7 +96,6 @@
     "US.policy_rate": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)",
     "US.inflation_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)",
     "US.unemployment": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)",
-    "US.industrial_production_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)",
-    "EA.policy_rate": "ReadTimeout: HTTPSConnectionPool(host='data-api.ecb.europa.eu', port=443): Read timed out. (read timeout=40)"
+    "US.industrial_production_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)"
   }
 }
