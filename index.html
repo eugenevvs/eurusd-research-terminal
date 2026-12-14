@@ -267,26 +267,27 @@ header{gap:12px}
 
 <section id="regime">
   <div class="section-title">04 / Market regime detection</div>
+  <div class="subtitle" id="regime-data-updated">Loading latest completed D1 and H4 observations…</div>
   <div class="grid">
     <div class="card">
-      <div class="card-label">TREND STATE</div>
-      <div class="pending">Unclassified</div>
-      <div class="note">Directional structure and persistence.</div>
+      <div class="card-label">TREND STATE · D1</div>
+      <div class="pending" id="regime-trend-value">Loading…</div>
+      <div class="note" id="regime-trend-note">Primary timeframe · H4 confirmation pending.</div>
     </div>
     <div class="card">
-      <div class="card-label">VOLATILITY STATE</div>
-      <div class="pending">Unclassified</div>
-      <div class="note">Relative volatility compared with historical observations.</div>
+      <div class="card-label">VOLATILITY STATE · D1</div>
+      <div class="pending" id="regime-volatility-value">Loading…</div>
+      <div class="note" id="regime-volatility-note">Current D1 volatility classification.</div>
     </div>
     <div class="card">
-      <div class="card-label">MOMENTUM</div>
-      <div class="pending">Unclassified</div>
-      <div class="note">Strength and direction of recent price movement.</div>
+      <div class="card-label">MOMENTUM · D1</div>
+      <div class="pending" id="regime-momentum-value">Loading…</div>
+      <div class="note" id="regime-momentum-note">Recent price momentum state.</div>
     </div>
     <div class="card">
-      <div class="card-label">REGIME TRANSITION</div>
-      <div class="pending">Not detected</div>
-      <div class="note">Potential change from one market state to another.</div>
+      <div class="card-label">REGIME TRANSITION · D1</div>
+      <div class="pending" id="regime-transition-value">Loading…</div>
+      <div class="note" id="regime-transition-note">Confirmation state of a possible regime change.</div>
     </div>
   </div>
   <div class="panel">
@@ -831,6 +832,97 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
 
 <script>
 (() => {
+  const el = id => document.getElementById(id);
+  const ru = () => document.documentElement.lang === "ru";
+  const t = (en, rus) => ru() ? rus : en;
+  const put = (id, value) => { const node=el(id); if(node) node.textContent=value; };
+  const translateState = value => {
+    if(value === null || value === undefined || value === "") return t("Not classified","Не классифицировано");
+    const raw=String(value);
+    const map={
+      BULLISH_TREND:t("Bullish trend","Восходящий тренд"),
+      BEARISH_TREND:t("Bearish trend","Нисходящий тренд"),
+      TRENDING:t("Trending","Трендовый режим"),
+      RANGE:t("Range-bound","Боковой диапазон"),
+      RANGING:t("Range-bound","Боковой диапазон"),
+      VOLATILITY_EXPANSION:t("Volatility expansion","Расширение волатильности"),
+      VOLATILITY_CONTRACTION:t("Volatility contraction","Сжатие волатильности"),
+      HIGH:t("High","Высокая"),
+      LOW:t("Low","Низкая"),
+      NORMAL:t("Normal","Нормальная"),
+      ELEVATED:t("Elevated","Повышенная"),
+      POSITIVE:t("Positive","Положительный"),
+      NEGATIVE:t("Negative","Отрицательный"),
+      NEUTRAL:t("Neutral","Нейтральный"),
+      STRONG:t("Strong","Сильный"),
+      WEAK:t("Weak","Слабый"),
+      DISRUPTION_STARTED:t("Disruption started","Началось нарушение режима"),
+      DISRUPTION_CANCELLED:t("Disruption cancelled","Нарушение отменено"),
+      STABLE:t("Stable · no transition","Стабильный · перехода нет"),
+      NONE:t("No transition","Перехода нет"),
+      NOT_DETECTED:t("Not detected","Не обнаружен"),
+      UNCLASSIFIED:t("Not classified","Не классифицировано"),
+      UNKNOWN:t("Unknown","Неизвестно")
+    };
+    if(map[raw]) return map[raw];
+    return raw.toLowerCase().replaceAll("_"," ").replace(/\b\w/g,c=>c.toUpperCase());
+  };
+  const tone = (id, raw) => {
+    const node=el(id); if(!node) return;
+    const v=String(raw||"").toUpperCase();
+    node.classList.remove("overview-bearish","overview-bullish","overview-warning","overview-neutral");
+    if(v.includes("BEAR") || v.includes("NEGATIVE")) node.classList.add("overview-bearish");
+    else if(v.includes("BULL") || v.includes("POSITIVE")) node.classList.add("overview-bullish");
+    else node.classList.add("overview-neutral");
+  };
+  async function loadRegime(){
+    try{
+      const res=await fetch("./public_data/latest_analysis.json?ts="+Date.now(),{cache:"no-store"});
+      if(!res.ok) throw new Error("HTTP "+res.status);
+      const root=await res.json();
+      const eur=root.instruments?.EURUSD;
+      if(!eur) throw new Error("EURUSD instrument is missing");
+      const d1=eur.d1_latest||{};
+      const h4=eur.h4_latest||{};
+      const trend=d1.established_regime||d1.trend;
+      const volatility=d1.volatility_regime||d1.volatility;
+      const momentum=d1.momentum_state||d1.momentum;
+      const transition=d1.transition_state;
+      const h4Trend=h4.established_regime||h4.trend;
+
+      put("regime-trend-value",translateState(trend));
+      put("regime-trend-note",t("D1 primary · H4: ","D1 основной · H4: ")+(h4Trend?translateState(h4Trend):t("not available","нет данных")));
+      tone("regime-trend-value",trend);
+
+      put("regime-volatility-value",translateState(volatility));
+      put("regime-volatility-note",t("D1 observation: ","Наблюдение D1: ")+(d1.timestamp||"—"));
+      tone("regime-volatility-value",volatility);
+
+      put("regime-momentum-value",translateState(momentum));
+      put("regime-momentum-note",t("D1 observation: ","Наблюдение D1: ")+(d1.timestamp||"—"));
+      tone("regime-momentum-value",momentum);
+
+      put("regime-transition-value",translateState(transition));
+      const pending=d1.pending_regime;
+      put("regime-transition-note",pending
+        ? t("Candidate regime: ","Кандидат нового режима: ")+translateState(pending)
+        : t("No pending candidate in the latest D1 record.","В последней записи D1 нет ожидающего кандидата."));
+      tone("regime-transition-value",transition);
+
+      put("regime-data-updated",t("Latest completed bars · D1: ","Последние завершённые бары · D1: ")+(d1.timestamp||"—")+t(" · H4: "," · H4: ")+(h4.timestamp||"—"));
+    }catch(error){
+      ["regime-trend-value","regime-volatility-value","regime-momentum-value","regime-transition-value"].forEach(id=>put(id,t("Data unavailable","Данные недоступны")));
+      put("regime-data-updated",t("Market regime data could not be loaded: ","Не удалось загрузить данные рыночного режима: ")+error.message);
+      console.error("Market regime load failed:",error);
+    }
+  }
+  window.addEventListener("terminal-language-change",loadRegime);
+  loadRegime();
+})();
+</script>
+
+<script>
+(() => {
   const byId = id => document.getElementById(id);
   const translations = {
     "Fed funds effective rate":"Эффективная ставка федеральных фондов",
@@ -907,6 +999,11 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
     "Trading account data is not connected to this research dashboard.":"Данные торгового счёта не подключены к исследовательской панели.",
     "Not connected":"Не подключён",
     "Loading…":"Загрузка…",
+    "Loading latest completed D1 and H4 observations…":"Загрузка последних завершённых наблюдений D1 и H4…",
+    "Primary timeframe · H4 confirmation pending.":"Основной таймфрейм · ожидается подтверждение H4.",
+    "Current D1 volatility classification.":"Текущая классификация волатильности D1.",
+    "Recent price momentum state.":"Состояние недавнего ценового импульса.",
+    "Confirmation state of a possible regime change.":"Состояние подтверждения возможной смены режима.",
     "Data unavailable":"Данные недоступны",
     "Bearish trend":"Нисходящий тренд",
     "Bullish trend":"Восходящий тренд",
