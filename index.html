@@ -126,6 +126,13 @@ header{gap:12px}
 .technical-details .two{margin-top:14px}
 .technical-details .panel{margin-bottom:0}
 
+
+#overview .card .value{font-size:19px;line-height:1.35;font-weight:700;font-variant-numeric:tabular-nums}
+#overview .card .value.overview-bearish{color:var(--red)}
+#overview .card .value.overview-bullish{color:var(--green)}
+#overview .card .value.overview-warning{color:var(--amber)}
+#overview .card .value.overview-neutral{color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -160,30 +167,30 @@ header{gap:12px}
       <h1>EUR/USD Research Dashboard</h1>
       <div class="subtitle">Macro environment · Market structure · Portfolio exposure</div>
     </div>
-    <div class="tag">INITIAL FRAMEWORK — NO LIVE DATA</div>
+    <div class="tag" id="overview-data-status">AUTOMATED RESEARCH DATA</div>
   </div>
 
   <div class="section-title">01 / Market snapshot</div>
   <div class="grid">
     <div class="card">
-      <div class="card-label">EUR/USD SPOT</div>
-      <div class="pending">Awaiting data</div>
-      <div class="note">Latest available market quote.</div>
+      <div class="card-label" id="overview-price-label">LATEST D1 CLOSE</div>
+      <div class="value" id="overview-price-value">Loading…</div>
+      <div class="note" id="overview-price-note">Last completed daily bar · not a live quote.</div>
     </div>
     <div class="card">
-      <div class="card-label">MACRO BIAS</div>
-      <div class="pending">Not assessed</div>
-      <div class="note">Relative fundamental outlook for EUR and USD.</div>
+      <div class="card-label" id="overview-macro-label">MACRO-MARKET BIAS</div>
+      <div class="value" id="overview-macro-value">Loading…</div>
+      <div class="note" id="overview-macro-note">Relative US / Euro Area macro assessment.</div>
     </div>
     <div class="card">
-      <div class="card-label">MARKET REGIME</div>
-      <div class="pending">Not classified</div>
-      <div class="note">Trend, range, volatility and transition state.</div>
+      <div class="card-label" id="overview-regime-label">MARKET REGIME</div>
+      <div class="value" id="overview-regime-value">Loading…</div>
+      <div class="note" id="overview-regime-note">D1 primary · H4 secondary confirmation.</div>
     </div>
     <div class="card">
-      <div class="card-label">PORTFOLIO EXPOSURE</div>
-      <div class="pending">No account data</div>
-      <div class="note">Gross and net directional exposure.</div>
+      <div class="card-label" id="overview-exposure-label">PORTFOLIO EXPOSURE</div>
+      <div class="value" id="overview-exposure-value">Not connected</div>
+      <div class="note" id="overview-exposure-note">Trading account data is not connected to this research dashboard.</div>
     </div>
   </div>
 </section>
@@ -723,6 +730,107 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
 
 <script>
 (() => {
+  const el = id => document.getElementById(id);
+  const ru = () => document.documentElement.lang === "ru";
+  const t = (en, rus) => ru() ? rus : en;
+  const put = (id, value) => { const node=el(id); if(node) node.textContent=value; };
+  const tone = (id, value) => {
+    const node=el(id);
+    if(!node) return;
+    node.classList.remove("overview-bearish","overview-bullish","overview-warning","overview-neutral");
+    if(value) node.classList.add("overview-"+value);
+  };
+  const regimeLabel = value => {
+    const map = {
+      BEARISH_TREND:t("Bearish trend","Нисходящий тренд"),
+      BULLISH_TREND:t("Bullish trend","Восходящий тренд"),
+      BEARISH:t("Bearish trend","Нисходящий тренд"),
+      BULLISH:t("Bullish trend","Восходящий тренд"),
+      RANGE:t("Range","Боковой диапазон"),
+      VOLATILITY_EXPANSION:t("Volatility expansion","Расширение волатильности"),
+      VOLATILITY_CONTRACTION:t("Volatility contraction","Сжатие волатильности"),
+      MIXED:t("Mixed / transition","Смешанный режим / переход"),
+      TRANSITION:t("Mixed / transition","Смешанный режим / переход")
+    };
+    return map[value] || value || t("Data unavailable","Данные недоступны");
+  };
+  const biasLabel = value => {
+    const map = {
+      BEARISH_EURUSD:t("USD supportive · bearish EUR/USD","Поддержка USD · медвежий EUR/USD"),
+      BULLISH_EURUSD:t("EUR supportive · bullish EUR/USD","Поддержка EUR · бычий EUR/USD"),
+      NEUTRAL:t("Neutral macro bias","Нейтральный макроуклон"),
+      USD_SUPPORTIVE:t("USD supportive · bearish EUR/USD","Поддержка USD · медвежий EUR/USD"),
+      EUR_SUPPORTIVE:t("EUR supportive · bullish EUR/USD","Поддержка EUR · бычий EUR/USD")
+    };
+    return map[value] || value || t("Data unavailable","Данные недоступны");
+  };
+  async function loadOverview(){
+    try{
+      const [analysisRes, divergenceRes] = await Promise.all([
+        fetch("./public_data/latest_analysis.json?ts="+Date.now(),{cache:"no-store"}),
+        fetch("./public_data/latest_macro_divergence.json?ts="+Date.now(),{cache:"no-store"})
+      ]);
+      if(!analysisRes.ok) throw new Error("Market analysis HTTP "+analysisRes.status);
+      const analysis = await analysisRes.json();
+      const eur = analysis.instruments?.EURUSD || {};
+      const d1 = eur.d1_latest || {};
+      const h4 = eur.h4_latest || {};
+
+      if(Number.isFinite(Number(d1.close))){
+        put("overview-price-value",Number(d1.close).toFixed(5));
+        put("overview-price-note",t("D1 close · ","Закрытие D1 · ")+(d1.timestamp || "—")+t(" · not live"," · не текущая котировка"));
+      }else{
+        put("overview-price-value",t("Data unavailable","Данные недоступны"));
+      }
+      tone("overview-price-value","neutral");
+
+      const d1Regime = d1.established_regime || d1.trend;
+      const h4Regime = h4.established_regime || h4.trend;
+      if(d1Regime){
+        put("overview-regime-value",regimeLabel(d1Regime));
+        put("overview-regime-note",t("D1: ","D1: ")+regimeLabel(d1Regime)+t(" · H4: "," · H4: ")+(h4Regime?regimeLabel(h4Regime):t("not available","нет данных")));
+        const bearish=String(d1Regime).includes("BEARISH");
+        const bullish=String(d1Regime).includes("BULLISH");
+        tone("overview-regime-value",bearish?"bearish":bullish?"bullish":"warning");
+      }else{
+        put("overview-regime-value",t("Data unavailable","Данные недоступны"));
+        tone("overview-regime-value","neutral");
+      }
+
+      if(divergenceRes.ok){
+        const divergence=await divergenceRes.json();
+        const macro=divergence.macro || {};
+        const bias=macro.eurusd_bias || macro.usd_bias;
+        if(bias){
+          put("overview-macro-value",biasLabel(bias));
+          put("overview-macro-note",t("Directional score: ","Направленная оценка: ")+(macro.usd_score ?? "—")+"/100 · "+(macro.available_factors ?? "—")+"/"+(macro.total_factors ?? "—")+t(" factors"," факторов"));
+          tone("overview-macro-value",String(bias).includes("BEARISH")||String(bias).includes("USD_SUPPORTIVE")?"bearish":String(bias).includes("BULLISH")||String(bias).includes("EUR_SUPPORTIVE")?"bullish":"neutral");
+        }else{
+          put("overview-macro-value",t("Data unavailable","Данные недоступны"));
+          put("overview-macro-note",t("Macro bias field is missing from divergence output.","В файле расхождений отсутствует поле макроуклона."));
+          tone("overview-macro-value","neutral");
+        }
+      }else{
+        put("overview-macro-value",t("Data unavailable","Данные недоступны"));
+        put("overview-macro-note",t("Macro-market divergence output is unavailable.","Файл макро-рыночного анализа недоступен."));
+        tone("overview-macro-value","neutral");
+      }
+      put("overview-data-status",t("AUTOMATED RESEARCH DATA","АВТОМАТИЧЕСКИЕ ИССЛЕДОВАТЕЛЬСКИЕ ДАННЫЕ"));
+    }catch(error){
+      put("overview-price-value",t("Data unavailable","Данные недоступны"));
+      put("overview-macro-value",t("Data unavailable","Данные недоступны"));
+      put("overview-regime-value",t("Data unavailable","Данные недоступны"));
+      put("overview-data-status","DATA ERROR");
+      console.error("Overview data load failed:",error);
+    }
+  }
+  window.addEventListener("terminal-language-change",loadOverview);
+  loadOverview();
+})();
+</script>
+
+<script>
+(() => {
   const byId = id => document.getElementById(id);
   const translations = {
     "Fed funds effective rate":"Эффективная ставка федеральных фондов",
@@ -790,6 +898,22 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
     "Descriptive assessment, not a trading signal.":"Описательная оценка, не торговый сигнал.",
     "Show detailed indicator values · D1 and H4":"Показать подробные значения индикаторов · D1 и H4",
     "Hide detailed indicator values · D1 and H4":"Скрыть подробные значения индикаторов · D1 и H4",
+    "AUTOMATED RESEARCH DATA":"АВТОМАТИЧЕСКИЕ ИССЛЕДОВАТЕЛЬСКИЕ ДАННЫЕ",
+    "LATEST D1 CLOSE":"ПОСЛЕДНЕЕ ЗАКРЫТИЕ D1",
+    "Last completed daily bar · not a live quote.":"Последний завершённый дневной бар · не текущая котировка.",
+    "MACRO-MARKET BIAS":"МАКРОЭКОНОМИЧЕСКИЙ УКЛОН",
+    "Relative US / Euro Area macro assessment.":"Сравнительная макроэкономическая оценка США и еврозоны.",
+    "D1 primary · H4 secondary confirmation.":"D1 основной · H4 дополнительное подтверждение.",
+    "Trading account data is not connected to this research dashboard.":"Данные торгового счёта не подключены к исследовательской панели.",
+    "Not connected":"Не подключён",
+    "Loading…":"Загрузка…",
+    "Data unavailable":"Данные недоступны",
+    "Bearish trend":"Нисходящий тренд",
+    "Bullish trend":"Восходящий тренд",
+    "Mixed / transition":"Смешанный режим / переход",
+    "USD supportive · bearish EUR/USD":"Поддержка USD · медвежий EUR/USD",
+    "EUR supportive · bullish EUR/USD":"Поддержка EUR · бычий EUR/USD",
+    "Neutral macro bias":"Нейтральный макроуклон",
     "Indicator library":"Библиотека индикаторов",
     "Rainbow structure":"Структура Rainbow",
     "TK Rainbow":"TK Rainbow",
