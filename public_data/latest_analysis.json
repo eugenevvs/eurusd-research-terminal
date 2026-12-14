@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T12:03:54.301479+00:00",
+  "generated_at_utc": "2026-12-14T12:06:40.728373+00:00",
   "methodology_version": "2.1-cross-asset",
   "note": "Research prototype. D1 is primary; H4 is secondary confirmation. Labels are descriptive, not trading signals.",
   "methodology": {
@@ -32334,7 +32334,7 @@
     }
   },
   "cross_asset": {
-    "generated_at_utc": "2026-12-14T12:03:57.780307+00:00",
+    "generated_at_utc": "2026-12-14T12:06:44.174983+00:00",
     "methodology": {
       "frequency": "D1",
       "returns": "Close-to-close percentage returns",
