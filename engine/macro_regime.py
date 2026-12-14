@@ -88,16 +88,30 @@ def _session():
     return session
 
 def _fetch_fred(series_id):
-    response = _session().get(FRED_URL, params={"id":series_id}, timeout=TIMEOUT)
+    response = _session().get(
+        FRED_URL,
+        params={
+            "id": series_id,
+            "cosd": "2010-01-01",
+        },
+        timeout=(15, 120),
+    )
     response.raise_for_status()
+
     frame = pd.read_csv(StringIO(response.text))
+
     if frame.shape[1] < 2:
         raise ValueError(f"Unexpected FRED CSV format: {series_id}")
+
     frame = frame.iloc[:, :2].copy()
-    frame.columns = ["date","value"]
+    frame.columns = ["date", "value"]
     frame["date"] = pd.to_datetime(frame["date"], errors="coerce")
     frame["value"] = pd.to_numeric(frame["value"], errors="coerce")
     frame = frame.dropna().sort_values("date")
+
+    if frame.empty:
+        raise ValueError(f"No FRED observations: {series_id}")
+
     return pd.Series(frame["value"].to_numpy(), index=frame["date"])
 
 def _fetch_ecb(series_id):
