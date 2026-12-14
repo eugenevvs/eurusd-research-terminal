@@ -8,6 +8,7 @@ from engine.data_loader import fetch, to_h4
 from engine.features import calculate
 from engine.regime import classify
 from engine.cross_asset import run_cross_asset
+from engine.technical_analysis import run_technical_analysis
 
 ROOT = Path(__file__).resolve().parents[1]
 for folder in ["data/market", "data/regime_history", "public_data"]:
@@ -76,6 +77,8 @@ def main():
         "instruments": {},
     }
 
+    technical_output = None
+
     for name, item in fetch().items():
         d1 = classify(calculate(item["daily"], "D1"), "D1")
         h4_data = to_h4(item["hourly"])
@@ -99,7 +102,10 @@ def main():
             "d1_history": json.loads(d1.tail(400).to_json(orient="table", date_format="iso")),
         }
 
-    # Cross-asset data is an independent layer; failure must not erase the core regime output.
+        # Technical Analysis is a separate descriptive output. It does not alter regime classification.
+        if name == "EURUSD":
+            technical_output = run_technical_analysis(item["daily"], h4_data)
+
     try:
         result["cross_asset"] = run_cross_asset()
     except Exception as exc:
@@ -108,6 +114,16 @@ def main():
     out = ROOT / "public_data/latest_analysis.json"
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"Wrote {out}")
+
+    if technical_output is not None:
+        technical_path = ROOT / "public_data/latest_technical_analysis.json"
+        technical_path.write_text(
+            json.dumps(technical_output, ensure_ascii=False, indent=2),
+            encoding="utf-8",
+        )
+        print(f"Wrote {technical_path}")
+    else:
+        raise RuntimeError("EURUSD technical analysis was not generated")
 
 
 if __name__ == "__main__":
