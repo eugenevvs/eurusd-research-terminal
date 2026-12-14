@@ -22,16 +22,63 @@ LOG = logging.getLogger(__name__)
 
 SERIES = {
     "US": {
-        "policy_rate": {"provider":"FRED","id":"FEDFUNDS","label":"Fed funds effective rate","lag_days":5,"frequency":"monthly"},
-        "inflation_yoy": {"provider":"FRED","id":"CPIAUCSL","label":"US CPI YoY","lag_days":16,"transform":"yoy","frequency":"monthly"},
-        "unemployment": {"provider":"FRED","id":"UNRATE","label":"US unemployment rate","lag_days":8,"frequency":"monthly"},
-        "industrial_production_yoy": {"provider":"FRED","id":"INDPRO","label":"US industrial production YoY","lag_days":18,"transform":"yoy","frequency":"monthly"},
+        "policy_rate": {
+            "provider": "FRED", "id": "FEDFUNDS",
+            "label": "Fed funds effective rate",
+            "lag_days": 5, "frequency": "monthly"
+        },
+        "inflation_yoy": {
+            "provider": "FRED", "id": "CPIAUCSL",
+            "label": "US CPI YoY",
+            "lag_days": 16, "transform": "yoy", "frequency": "monthly"
+        },
+        "unemployment": {
+            "provider": "FRED", "id": "UNRATE",
+            "label": "US unemployment rate",
+            "lag_days": 8, "frequency": "monthly"
+        },
+        "industrial_production_yoy": {
+            "provider": "FRED", "id": "INDPRO",
+            "label": "US industrial production YoY",
+            "lag_days": 18, "transform": "yoy", "frequency": "monthly"
+        },
     },
     "EA": {
-        "policy_rate": {"provider":"ECB","id":"FM.B.U2.EUR.4F.KR.MRR_FR.LEV","label":"ECB main refinancing operations rate","lag_days":0,"frequency":"daily"},
-        "inflation_yoy": {"provider":"Eurostat","id":"prc_hicp_manr","label":"Euro area HICP annual rate","params":{"geo":"EA20","coicop":"CP00","unit":"RCH_A"},"lag_days":18,"frequency":"monthly"},
-        "unemployment": {"provider":"Eurostat","id":"une_rt_m","label":"Euro area unemployment rate","params":{"geo":"EA20","sex":"T","age":"Y15-74","unit":"PC_ACT"},"lag_days":20,"frequency":"monthly"},
-        "industrial_production_yoy": {"provider":"Eurostat","id":"sts_inpr_m","label":"Euro area industrial production index","params":{"geo":"EA20","nace_r2":"B-D","s_adj":"SCA","unit":"I21"},"lag_days":45,"frequency":"monthly"},
+        "policy_rate": {
+            "provider": "ECB", "id": "FM.D.U2.EUR.4F.KR.MRR_FR.LEV",
+            "label": "ECB main refinancing operations rate",
+            "lag_days": 0, "frequency": "daily"
+        },
+        "inflation_yoy": {
+            "provider": "Eurostat", "id": "prc_hicp_minr",
+            "label": "Euro area HICP annual rate",
+            "params": {
+                "geo": "EA21", "coicop18": "TOTAL",
+                "unit": "RCH_A"
+            },
+            "lag_days": 18, "frequency": "monthly"
+        },
+        "unemployment": {
+            "provider": "Eurostat", "id": "une_rt_m",
+            "label": "Euro area unemployment rate",
+            "params": {
+                "freq": "M", "s_adj": "SA",
+                "age": "TOTAL", "sex": "T",
+                "unit": "PC_ACT", "geo": "EA21"
+            },
+            "lag_days": 20, "frequency": "monthly"
+        },
+        "industrial_production_yoy": {
+            "provider": "Eurostat", "id": "sts_inpr_m",
+            "label": "Euro area industrial production YoY",
+            "params": {
+                "freq": "M", "geo": "EA21",
+                "nace_r2": "B-D", "s_adj": "SCA",
+                "unit": "I21"
+            },
+            "lag_days": 45, "transform": "yoy",
+            "frequency": "monthly"
+        },
     },
 }
 
