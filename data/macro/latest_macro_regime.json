@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T14:42:37.805879+00:00",
+  "generated_at_utc": "2026-12-14T15:03:17.180633+00:00",
   "version": "1.0",
   "frequency": "monthly_or_policy_update",
   "status": "PARTIAL",
@@ -7,31 +7,43 @@
     "US": {
       "policy_rate": {
         "label": "Fed funds effective rate",
-        "provider": "FRED",
-        "series_id": "FEDFUNDS",
+        "provider": "Federal Reserve H.15",
+        "series_id": "Federal funds (effective)",
         "value": null,
-        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)"
+        "error": "ImportError: `Import lxml` failed.  Use pip, conda, or your preferred package management tool to install the lxml package."
       },
       "inflation_yoy": {
         "label": "US CPI YoY",
-        "provider": "FRED",
-        "series_id": "CPIAUCSL",
-        "value": null,
-        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)"
+        "provider": "BLS",
+        "series_id": "CUSR0000SA0",
+        "observation_period": "2026-11-01",
+        "value": 3.7325,
+        "unit": "percent",
+        "availability_date_estimate": "2026-12-16",
+        "availability_date_type": "estimated_conservative_lag",
+        "vintage_verified": false
       },
       "unemployment": {
         "label": "US unemployment rate",
-        "provider": "FRED",
-        "series_id": "UNRATE",
-        "value": null,
-        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)"
+        "provider": "BLS",
+        "series_id": "LNS14000000",
+        "observation_period": "2026-11-01",
+        "value": 4.0,
+        "unit": "percent",
+        "availability_date_estimate": "2026-12-08",
+        "availability_date_type": "estimated_conservative_lag",
+        "vintage_verified": false
       },
       "industrial_production_yoy": {
         "label": "US industrial production YoY",
-        "provider": "FRED",
-        "series_id": "INDPRO",
-        "value": null,
-        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)"
+        "provider": "Federal Reserve G.17",
+        "series_id": "B50001",
+        "observation_period": "2026-10-01",
+        "value": 1.6594,
+        "unit": "percent",
+        "availability_date_estimate": "2026-11-18",
+        "availability_date_type": "estimated_conservative_lag",
+        "vintage_verified": false
       }
     },
     "EA": {
@@ -85,17 +97,14 @@
     "policy_rate_differential_us_minus_ea_pct": null
   },
   "methodology": {
-    "policy_rates": "US effective federal funds rate; ECB main refinancing operations rate",
-    "inflation": "US CPI and euro-area HICP annual percentage change",
+    "policy_rates": "US effective federal funds rate from Federal Reserve H.15; ECB main refinancing operations rate",
+    "inflation": "US seasonally adjusted CPI index YoY; euro-area HICP annual percentage change",
     "growth": "Industrial production annual change where calculated; unemployment rate",
     "publication_timing": "Estimated conservative lag, not official release timestamp",
     "vintages": "Not verified; current revised histories are not point-in-time backtest inputs",
     "interpretation": "Descriptive macro context only; not a trading signal"
   },
   "data_errors": {
-    "US.policy_rate": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)",
-    "US.inflation_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)",
-    "US.unemployment": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)",
-    "US.industrial_production_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=35)"
+    "US.policy_rate": "ImportError: `Import lxml` failed.  Use pip, conda, or your preferred package management tool to install the lxml package."
   }
 }
