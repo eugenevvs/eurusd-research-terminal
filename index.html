@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -71,12 +71,40 @@ footer{padding:25px 0;color:#65758a;font-size:10px}
  .two{grid-template-columns:1fr}
  header{padding:0 15px}
 }
+
+.lang-switch{display:flex;align-items:center;gap:5px;margin-left:auto;margin-right:18px}
+.lang-switch button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:6px 9px;border-radius:4px;font-size:11px;cursor:pointer}
+.lang-switch button.active{background:#18283c;color:var(--blue);border-color:#365477}
+header{gap:12px}
+.cross-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cross-card{background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:16px;min-width:0}
+.cross-symbol{font-size:12px;font-weight:700;letter-spacing:1px}
+.cross-role{font-size:10px;color:var(--muted);margin-top:5px}
+.cross-price{font-size:20px;font-weight:600;margin:13px 0 7px}
+.cross-change{font-size:12px;font-weight:600}
+.cross-positive{color:var(--green)}.cross-negative{color:var(--red)}.cross-neutral{color:var(--amber)}
+.cross-meta{display:flex;justify-content:space-between;gap:8px;padding-top:9px;margin-top:9px;border-top:1px solid var(--border);font-size:11px}
+.cross-meta span:first-child{color:var(--muted)}
+.context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.context-value{font-size:13px;font-weight:700;margin-top:8px;letter-spacing:.2px}
+.cross-table{width:100%;border-collapse:collapse;font-size:12px}
+.cross-table th,.cross-table td{text-align:right;padding:11px 9px;border-bottom:1px solid var(--border)}
+.cross-table th:first-child,.cross-table td:first-child{text-align:left}
+.cross-table th{color:var(--muted);font-weight:500}
+.cross-foot{font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}
+@media(max-width:1000px){.cross-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.cross-grid,.context-grid{grid-template-columns:1fr 1fr}header{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 15px}.lang-switch{margin:0}.status{font-size:9px}}
+
 </style>
 </head>
 <body>
 <header>
   <div class="brand">FX <span>RESEARCH</span> TERMINAL</div>
-  <div class="status">● RESEARCH ENVIRONMENT / DATA NOT CONNECTED</div>
+  <div class="lang-switch" aria-label="Language">
+    <button type="button" id="lang-en" class="active">EN</button>
+    <button type="button" id="lang-ru">RU</button>
+  </div>
+  <div class="status">● RESEARCH ENVIRONMENT / AUTOMATED DATA</div>
 </header>
 
 <div class="layout">
@@ -183,8 +211,33 @@ footer{padding:25px 0;color:#65758a;font-size:10px}
   </div>
 </section>
 
+
+<section id="cross-asset">
+  <div class="section-title">04 / Cross-asset confirmation</div>
+  <div class="topline">
+    <div><h1 style="font-size:18px">Intermarket environment</h1>
+    <div class="subtitle" id="cross-updated">Loading latest daily observations…</div></div>
+    <div class="tag">DESCRIPTIVE CONTEXT · D1</div>
+  </div>
+  <div class="context-grid">
+    <div class="card"><div class="card-label">USD CONTEXT</div><div class="context-value" id="ctx-usd">—</div></div>
+    <div class="card"><div class="card-label">RISK APPETITE</div><div class="context-value" id="ctx-risk">—</div></div>
+    <div class="card"><div class="card-label">EUROPEAN EQUITIES</div><div class="context-value" id="ctx-europe">—</div></div>
+  </div>
+  <div class="cross-grid" id="cross-cards"><div class="panel">Loading cross-asset data…</div></div>
+  <div class="panel" style="margin-top:14px">
+    <h3>EUR/USD return correlations</h3>
+    <table class="cross-table">
+      <thead><tr><th>Instrument</th><th>20 observations</th><th>60 observations</th><th>Common observations</th></tr></thead>
+      <tbody id="cross-correlations"><tr><td colspan="4">Loading…</td></tr></tbody>
+    </table>
+    <div class="cross-foot">Pearson correlations of daily close-to-close returns. Descriptive statistics, not causal relationships or trading signals. DXY includes EUR in its basket and is therefore not an independent confirmation.</div>
+  </div>
+  <div class="cross-foot" id="cross-status"></div>
+</section>
+
 <section id="technical">
-  <div class="section-title">04 / Technical analysis</div>
+  <div class="section-title">05 / Technical analysis</div>
   <div class="panel">
     <h3>Indicator library</h3>
     <div class="metric-row"><span>SMA 20 / 50 / 90</span><span>Awaiting calculation</span></div>
@@ -198,7 +251,7 @@ footer{padding:25px 0;color:#65758a;font-size:10px}
 </section>
 
 <section id="exposure">
-  <div class="section-title">05 / Exposure management</div>
+  <div class="section-title">06 / Exposure management</div>
   <div class="grid">
     <div class="card">
       <div class="card-label">GROSS EXPOSURE</div>
@@ -229,7 +282,7 @@ footer{padding:25px 0;color:#65758a;font-size:10px}
 </section>
 
 <section id="methodology">
-  <div class="section-title">06 / Methodology & metric documentation</div>
+  <div class="section-title">07 / Methodology & metric documentation</div>
   <div class="panel">
     <h3>How to interpret the terminal</h3>
     <p>Every metric will have a definition, calculation method, data source, observation frequency, interpretation and limitations. The documentation below establishes the initial definitions.</p>
@@ -308,6 +361,192 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
 </footer>
 </main>
 </div>
+
+<script>
+(() => {
+  const translations = {
+    "RESEARCH ENVIRONMENT / AUTOMATED DATA":"ИССЛЕДОВАТЕЛЬСКАЯ СРЕДА / АВТОМАТИЧЕСКИЕ ДАННЫЕ",
+    "RESEARCH MODULES":"ИССЛЕДОВАТЕЛЬСКИЕ МОДУЛИ",
+    "Overview":"Обзор","Macro Analysis":"Макроанализ","Market Regime":"Рыночный режим",
+    "Cross-Asset":"Межрыночный анализ","Technical Analysis":"Технический анализ",
+    "Exposure Management":"Управление экспозицией","Methodology":"Методология",
+    "EUR/USD Research Dashboard":"Аналитическая панель EUR/USD",
+    "Macro environment · Market structure · Portfolio exposure":"Макроэкономическая среда · Структура рынка · Экспозиция портфеля",
+    "INITIAL FRAMEWORK — NO LIVE DATA":"НАЧАЛЬНАЯ ВЕРСИЯ — НЕТ ДАННЫХ В РЕАЛЬНОМ ВРЕМЕНИ",
+    "01 / Market snapshot":"01 / Состояние рынка","EUR/USD SPOT":"КУРС EUR/USD",
+    "Awaiting data":"Ожидание данных","Latest available market quote.":"Последняя доступная рыночная котировка.",
+    "MACRO BIAS":"МАКРОЭКОНОМИЧЕСКИЙ ФОН","Not assessed":"Не оценён",
+    "Relative fundamental outlook for EUR and USD.":"Сравнительная фундаментальная оценка EUR и USD.",
+    "MARKET REGIME":"РЫНОЧНЫЙ РЕЖИМ","Not classified":"Не классифицирован",
+    "Trend, range, volatility and transition state.":"Тренд, диапазон, волатильность и переходное состояние.",
+    "PORTFOLIO EXPOSURE":"ЭКСПОЗИЦИЯ ПОРТФЕЛЯ","No account data":"Нет данных счёта",
+    "Gross and net directional exposure.":"Валовая и чистая направленная экспозиция.",
+    "02 / Macro analysis":"02 / Макроанализ","Monetary policy differential":"Разница денежно-кредитной политики",
+    "Comparison of the ECB and Federal Reserve policy stance. The objective is to understand the relative attractiveness of EUR and USD, not simply compare nominal interest rates.":"Сравнение денежно-кредитной политики ЕЦБ и Федеральной резервной системы. Цель — оценить относительную привлекательность EUR и USD, а не просто сопоставить номинальные процентные ставки.",
+    "ECB policy rate":"Ставка ЕЦБ","Federal Reserve rate":"Ставка ФРС","Rate differential":"Разница ставок",
+    "Awaiting calculation":"Ожидание расчёта","Inflation and economic growth":"Инфляция и экономический рост",
+    "Assessment of relative inflation pressure, economic momentum and central-bank reaction functions.":"Оценка относительного инфляционного давления, экономической динамики и реакции центральных банков.",
+    "Eurozone inflation":"Инфляция еврозоны","US inflation":"Инфляция США","Growth differential":"Разница темпов роста",
+    "Macro interpretation":"Макроэкономическая интерпретация",
+    "This module will combine macroeconomic indicators into a documented analytical narrative. It will distinguish observed data, market expectations and analytical interpretation.":"Этот модуль объединяет макроэкономические показатели в документированную аналитическую оценку. Он разделяет фактические данные, рыночные ожидания и аналитическую интерпретацию.",
+    "Important:":"Важно:",
+    "A macroeconomic advantage does not automatically imply an immediate price movement. Expectations, positioning and changes in the market regime can alter the transmission mechanism.":"Макроэкономическое преимущество не означает автоматического и немедленного движения цены. Ожидания, позиционирование и изменения рыночного режима могут менять механизм передачи.",
+    "03 / Market regime detection":"03 / Определение рыночного режима",
+    "TREND STATE":"СОСТОЯНИЕ ТРЕНДА","Unclassified":"Не классифицировано",
+    "Directional structure and persistence.":"Направленная структура и устойчивость.",
+    "VOLATILITY STATE":"СОСТОЯНИЕ ВОЛАТИЛЬНОСТИ","Relative volatility compared with historical observations.":"Относительная волатильность по сравнению с историческими наблюдениями.",
+    "MOMENTUM":"МОМЕНТУМ","Strength and direction of recent price movement.":"Сила и направление недавнего движения цены.",
+    "REGIME TRANSITION":"ПЕРЕХОД РЕЖИМА","Not detected":"Не обнаружен",
+    "Potential change from one market state to another.":"Возможное изменение одного состояния рынка на другое.",
+    "Regime framework":"Модель рыночных режимов",
+    "The system will investigate four broad states: trending market, range-bound market, volatility expansion and volatility contraction. These are analytical categories, not assumptions that markets always fit neatly into four states.":"Система рассматривает четыре широкие категории: трендовый рынок, боковой диапазон, расширение и сжатие волатильности. Это аналитические категории, а не предположение, что рынок всегда однозначно относится к одному из четырёх состояний.",
+    "Classification will use historical price data and multiple independent measurements. Thresholds must be tested and calibrated rather than selected arbitrarily.":"Классификация использует исторические ценовые данные и несколько независимых измерений. Пороговые значения должны тестироваться и калиброваться, а не выбираться произвольно.",
+    "04 / Cross-asset confirmation":"04 / Межрыночное подтверждение",
+    "Intermarket environment":"Межрыночная среда","Loading latest daily observations…":"Загрузка последних дневных наблюдений…",
+    "DESCRIPTIVE CONTEXT · D1":"ОПИСАТЕЛЬНЫЙ КОНТЕКСТ · D1","USD CONTEXT":"КОНТЕКСТ USD",
+    "RISK APPETITE":"АППЕТИТ К РИСКУ","EUROPEAN EQUITIES":"ЕВРОПЕЙСКИЕ АКЦИИ",
+    "Loading cross-asset data…":"Загрузка межрыночных данных…","EUR/USD return correlations":"Корреляции доходностей с EUR/USD",
+    "Instrument":"Инструмент","20 observations":"20 наблюдений","60 observations":"60 наблюдений",
+    "Common observations":"Общие наблюдения",
+    "Pearson correlations of daily close-to-close returns. Descriptive statistics, not causal relationships or trading signals. DXY includes EUR in its basket and is therefore not an independent confirmation.":"Корреляции Пирсона дневных доходностей от закрытия до закрытия. Это описательная статистика, а не причинно-следственные связи или торговые сигналы. В корзину DXY входит EUR, поэтому индекс не является независимым подтверждением.",
+    "05 / Technical analysis":"05 / Технический анализ","Indicator library":"Библиотека индикаторов",
+    "SMA 20 / 50 / 90":"SMA 20 / 50 / 90","Awaiting calculation":"Ожидание расчёта",
+    "Bollinger Bands":"Полосы Боллинджера","ATR — Average True Range":"ATR — средний истинный диапазон",
+    "ADX — Trend strength":"ADX — сила тренда","Stochastic Oscillator":"Стохастический осциллятор",
+    "Rainbow structure":"Структура Rainbow",
+    "Indicators will be evaluated as evidence about market conditions. No indicator will be treated as an independent buy or sell signal by default.":"Индикаторы рассматриваются как свидетельства о состоянии рынка. По умолчанию ни один индикатор не считается самостоятельным сигналом на покупку или продажу.",
+    "06 / Exposure management":"06 / Управление экспозицией","GROSS EXPOSURE":"ВАЛОВАЯ ЭКСПОЗИЦИЯ",
+    "Total absolute directional exposure.":"Общая абсолютная направленная экспозиция.",
+    "NET EXPOSURE":"ЧИСТАЯ ЭКСПОЗИЦИЯ","Long exposure minus short exposure.":"Длинная экспозиция минус короткая экспозиция.",
+    "DRAWDOWN":"ПРОСАДКА","Decline from a previous equity peak.":"Снижение относительно предыдущего максимума капитала.",
+    "POSITION CONCENTRATION":"КОНЦЕНТРАЦИЯ ПОЗИЦИЙ","Distribution of exposure across positions.":"Распределение экспозиции между позициями.",
+    "Portfolio-level decision framework":"Система оценки портфеля",
+    "The purpose is to evaluate whether current exposure is consistent with the macro thesis and the observed market regime.":"Цель — оценить, соответствует ли текущая экспозиция макроэкономической гипотезе и наблюдаемому рыночному режиму.",
+    "The analysis will distinguish the decision to establish a directional view from the decision to increase, reduce or maintain exposure. These are separate decisions.":"Анализ разделяет формирование направленного взгляда и решение увеличить, сократить или сохранить экспозицию. Это разные решения.",
+    "07 / Methodology & metric documentation":"07 / Методология и описание метрик",
+    "How to interpret the terminal":"Как интерпретировать терминал",
+    "Every metric will have a definition, calculation method, data source, observation frequency, interpretation and limitations. The documentation below establishes the initial definitions.":"Для каждой метрики будут указаны определение, метод расчёта, источник данных, частота наблюдений, интерпретация и ограничения. Ниже приведены первоначальные определения.",
+    "Gross Exposure — what does it measure?":"Валовая экспозиция — что она измеряет?",
+    "The total absolute size of all open positions. It measures the overall scale of market exposure without allowing opposing positions to cancel each other out.":"Суммарный абсолютный размер всех открытых позиций. Показывает общий масштаб рыночной экспозиции, не позволяя противоположным позициям взаимно компенсироваться.",
+    "For positions in different instruments or currencies, sizes must first be converted into a common exposure unit, such as base-currency notional or account-currency risk.":"Для позиций в разных инструментах или валютах размеры сначала необходимо привести к общей единице экспозиции, например номиналу в базовой валюте или риску в валюте счёта.",
+    "Net Exposure — what does it measure?":"Чистая экспозиция — что она измеряет?",
+    "The signed sum of directional positions. It estimates the portfolio's net directional commitment.":"Алгебраическая сумма направленных позиций. Она оценивает чистую направленную нагрузку портфеля.",
+    "Gross and net exposure answer different questions. A portfolio can have low net exposure but high gross exposure when large opposing positions exist.":"Валовая и чистая экспозиции отвечают на разные вопросы. У портфеля может быть низкая чистая экспозиция и высокая валовая, если существуют крупные противоположные позиции.",
+    "Drawdown — how is it calculated?":"Просадка — как она рассчитывается?",
+    "Drawdown measures the decline in equity from a previous high-water mark.":"Просадка измеряет снижение капитала относительно предыдущего максимума.",
+    "It should be calculated from equity, including floating profit and loss, when the objective is to measure the actual account-level decline.":"Если требуется измерить фактическое снижение счёта, расчёт следует выполнять по equity, включая плавающую прибыль и убыток.",
+    "SMA — Simple Moving Average":"SMA — простая скользящая средняя",
+    "The arithmetic average of closing prices over a specified number of observations.":"Среднее арифметическое цен закрытия за заданное количество наблюдений.",
+    "Different periods describe different horizons. A moving average is lagging by construction and should not be interpreted as a forecast.":"Разные периоды описывают разные горизонты. Скользящая средняя по своей природе запаздывает и не должна трактоваться как прогноз.",
+    "Bollinger Bands — volatility envelope":"Полосы Боллинджера — диапазон волатильности",
+    "A moving average with upper and lower bands based on standard deviation.":"Скользящая средняя с верхней и нижней полосами, рассчитанными на основе стандартного отклонения.",
+    "Band width can help describe volatility expansion or contraction. Touching a band is not, by itself, evidence of a reversal.":"Ширина полос помогает описывать расширение или сжатие волатильности. Само по себе касание полосы не является свидетельством разворота.",
+    "ATR — Average True Range":"ATR — средний истинный диапазон",
+    "Measures the average range of price movement, accounting for gaps between bars.":"Измеряет средний диапазон движения цены с учётом разрывов между барами.",
+    "ATR measures volatility, not direction. Its value depends on the instrument's quote scale and the selected timeframe.":"ATR измеряет волатильность, а не направление. Значение зависит от масштаба котировок инструмента и выбранного таймфрейма.",
+    "ADX — Average Directional Index":"ADX — индекс среднего направленного движения",
+    "Measures the strength of a directional trend without indicating whether that trend is bullish or bearish.":"Измеряет силу направленного тренда, но не показывает, является ли он бычьим или медвежьим.",
+    "It is derived from smoothed positive and negative directional movement. Its interpretation depends on the period and historical context.":"Рассчитывается на основе сглаженного положительного и отрицательного направленного движения. Интерпретация зависит от периода и исторического контекста.",
+    "Stochastic Oscillator":"Стохастический осциллятор",
+    "Compares the latest closing price with the high-low range over a selected lookback period.":"Сравнивает последнюю цену закрытия с диапазоном максимумов и минимумов за выбранный период.",
+    "It describes the location of the close within the recent range. Overbought and oversold readings can persist during strong trends.":"Показывает положение цены закрытия внутри недавнего диапазона. Состояния перекупленности и перепроданности могут сохраняться при сильном тренде.",
+    "Market regime — what is it?":"Рыночный режим — что это?",
+    "A description of the prevailing statistical and structural conditions of the market: trend, range, volatility and transitions between states.":"Описание преобладающих статистических и структурных условий рынка: тренда, диапазона, волатильности и переходов между состояниями.",
+    "Regime detection is a model-based classification, not a directly observable fact. Its reliability must be assessed against historical data and alternative definitions.":"Определение режима — модельная классификация, а не непосредственно наблюдаемый факт. Её надёжность необходимо оценивать на исторических данных и сравнивать с альтернативными определениями.",
+    "Data quality and model limitations":"Качество данных и ограничения модели",
+    "Every future data feed must include its source, timestamp, frequency, units and missing-data handling. Revised macroeconomic releases must be distinguished from the values originally available to a trader at the time.":"Каждый источник данных должен сопровождаться указанием источника, временной метки, частоты, единиц измерения и обработки пропусков. Пересмотренные макроэкономические публикации необходимо отличать от значений, доступных трейдеру в тот момент.",
+    "Historical testing must avoid look-ahead bias and survivorship bias. A metric's usefulness must be evaluated out of sample wherever possible.":"При историческом тестировании необходимо исключать смещение заглядывания вперёд и смещение выжившего. Полезность метрики по возможности следует оценивать вне обучающей выборки.",
+    "EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version":"АНАЛИТИЧЕСКИЙ ТЕРМИНАЛ EUR/USD · Независимая аналитическая система · Начальная версия"
+  };
+  const crossTranslations = {
+    "US Dollar Index":"Индекс доллара США","S&P 500":"Индекс S&P 500",
+    "CBOE Volatility Index":"Индекс волатильности CBOE","DAX":"Индекс DAX",
+    "1D return":"Доходность за 1 день","60D return":"Доходность за 60 дней",
+    "20D volatility":"Волатильность за 20 дней","Trend context":"Направление тренда",
+    "Observation":"Дата наблюдения","Data unavailable":"Данные недоступны",
+    "All cross-asset sources loaded. Metrics are descriptive and do not modify EUR/USD regime classification.":"Все межрыночные источники загружены. Метрики носят описательный характер и не изменяют классификацию режима EUR/USD.",
+    "Cross-asset data could not be loaded:":"Не удалось загрузить межрыночные данные:",
+    "Check public_data/latest_analysis.json and the deployed site path.":"Проверьте public_data/latest_analysis.json и путь опубликованного сайта."
+  };
+  let lang = localStorage.getItem("eurusd-terminal-lang") || "en";
+  function translatePage(){
+    const ru = lang === "ru";
+    document.documentElement.lang = lang;
+    document.getElementById("lang-en").classList.toggle("active", !ru);
+    document.getElementById("lang-ru").classList.toggle("active", ru);
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while(node = walker.nextNode()){
+      const key = node.nodeValue.trim();
+      if(!key) continue;
+      if(ru && translations[key]) node.nodeValue = node.nodeValue.replace(key, translations[key]);
+      else if(!ru){
+        const original = Object.keys(translations).find(k => translations[k] === key);
+        if(original) node.nodeValue = node.nodeValue.replace(key, original);
+      }
+    }
+    document.querySelectorAll("[data-i18n-en]").forEach(el=>{
+      el.textContent = ru ? el.dataset.i18nRu : el.dataset.i18nEn;
+    });
+    localStorage.setItem("eurusd-terminal-lang", lang);
+  }
+  document.getElementById("lang-en").addEventListener("click",()=>{lang="en";translatePage();});
+  document.getElementById("lang-ru").addEventListener("click",()=>{lang="ru";translatePage();});
+  window.translateCrossAsset = (root) => {
+    if(lang !== "ru") return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    let node;
+    while(node = walker.nextNode()){
+      const key=node.nodeValue.trim();
+      if(crossTranslations[key]) node.nodeValue=node.nodeValue.replace(key,crossTranslations[key]);
+    }
+  };
+  translatePage();
+})();
+</script>
+<script>
+(() => {
+  const keys=["DXY","SP500","VIX","DAX"];
+  const names={DXY:"US Dollar Index",SP500:"S&P 500",VIX:"CBOE Volatility Index",DAX:"DAX"};
+  const f=(v,d=2)=>Number.isFinite(Number(v))?Number(v).toFixed(d):"—";
+  const p=v=>Number.isFinite(Number(v))?`${Number(v)>0?"+":""}${f(v)}%`:"—";
+  const cls=v=>Number(v)>0?"cross-positive":Number(v)<0?"cross-negative":"cross-neutral";
+  async function load(){
+    const cards=document.getElementById("cross-cards");
+    const status=document.getElementById("cross-status");
+    try{
+      const res=await fetch("./public_data/latest_analysis.json?ts="+Date.now(),{cache:"no-store"});
+      if(!res.ok)throw new Error("HTTP "+res.status);
+      const root=await res.json(), data=root.cross_asset;
+      if(!data||!data.instruments)throw new Error("cross_asset block is missing");
+      document.getElementById("cross-updated").textContent="Data timestamp: "+(data.generated_at_utc||root.generated_at_utc||"—")+" · Source: Yahoo Finance";
+      document.getElementById("ctx-usd").textContent=data.summary?.usd_context||"—";
+      document.getElementById("ctx-risk").textContent=data.summary?.risk_appetite||"—";
+      document.getElementById("ctx-europe").textContent=data.summary?.european_equity_context||"—";
+      cards.innerHTML=keys.map(k=>{
+        const x=data.instruments[k]?.latest;
+        if(!x)return `<div class="cross-card"><div class="cross-symbol">${k}</div><div class="pending">Data unavailable</div></div>`;
+        return `<div class="cross-card"><div class="cross-symbol">${k}</div><div class="cross-role">${names[k]}</div>
+          <div class="cross-price">${f(x.close,k==="DXY"||k==="VIX"?2:0)}</div>
+          <div class="cross-change ${cls(x.return_20d_pct)}">${p(x.return_20d_pct)} <span style="color:var(--muted);font-weight:400">/ 20D</span></div>
+          <div class="cross-meta"><span>1D return</span><span class="${cls(x.return_1d_pct)}">${p(x.return_1d_pct)}</span></div>
+          <div class="cross-meta"><span>60D return</span><span class="${cls(x.return_60d_pct)}">${p(x.return_60d_pct)}</span></div>
+          <div class="cross-meta"><span>20D volatility</span><span>${f(x.volatility_20d)}%</span></div>
+          <div class="cross-meta"><span>Trend context</span><span>${x.trend_context||"—"}</span></div>
+          <div class="cross-meta"><span>Observation</span><span>${(x.timestamp||"—").slice(0,10)}</span></div></div>`;
+      }).join("");
+      const corr=data.eurusd_correlations||{};
+      document.getElementById("cross-correlations").innerHTML=keys.map(k=>{
+        const c=corr[k]||{};
+        return `<tr><td>${k}</td><td>${f(c.correlation_20d,3)}</td><td>${f(c.correlation_60d,3)}</td><td>${c.observations??"—"}</td></tr>`;
+      }).join("");
+      status.textContent=Object.keys(data.data_errors||{}).length?"Data warnings: "+JSON.stringify(data.data_errors):"All cross-asset sources loaded. Metrics are descriptive and do not modify EUR/USD regime classification.";
+      if(window.translateCrossAsset)window.translateCrossAsset(document.getElementById("cross-asset"));
+    }catch(e){cards.innerHTML=`<div class="panel">Cross-asset data could not be loaded: ${e.message}</div>`;status.textContent="Check public_data/latest_analysis.json and the deployed site path.";if(window.translateCrossAsset)window.translateCrossAsset(document.getElementById("cross-asset"));}
+  }
+  load();
+})();
+</script>
+
 </body>
 </html>
-
