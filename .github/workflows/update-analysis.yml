@@ -1,3 +1,4 @@
+
 name: Update market regime analysis
 
 on:
@@ -29,12 +30,15 @@ jobs:
       - name: Run market analysis
         run: python -m engine.run_analysis
 
-      - name: Save analysis results
+      - name: Run historical audit
+        run: python -m engine.audit
+
+      - name: Save analysis and audit results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data public_data
           if ! git diff --cached --quiet; then
-            git commit -m "Update market regime analysis"
+            git commit -m "Update market analysis and historical audit"
             git push
           fi
