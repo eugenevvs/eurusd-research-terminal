@@ -30,7 +30,48 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install pandas requests
+      - name: Diagnose alternative US data sources
+        run: |
+          python - <<'PY'
+          import requests
 
+          tests = {
+              "BLS API": (
+                  "https://api.bls.gov/publicAPI/v1/timeseries/data/",
+                  {
+                      "method": "POST",
+                      "json": {
+                          "seriesid": ["CUUR0000SA0", "LNS14000000"],
+                          "startyear": "2024",
+                          "endyear": "2026"
+                      }
+                  }
+              ),
+              "Federal Reserve G17": (
+                  "https://www.federalreserve.gov/releases/g17/",
+                  {}
+              ),
+              "Federal Reserve H15": (
+                  "https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H15",
+                  {}
+              ),
+          }
+
+          for name, (url, options) in tests.items():
+              try:
+                  response = requests.request(
+                      options.get("method", "GET"),
+                      url,
+                      timeout=25,
+                      **{k: v for k, v in options.items() if k != "method"}
+                  )
+                  print(f"{name}: HTTP {response.status_code}")
+                  if name == "BLS API" and response.ok:
+                      data = response.json()
+                      print("BLS status:", data.get("status"))
+              except Exception as exc:
+                  print(f"{name}: ERROR {exc}")
+          PY
       - name: Run macro regime
         run: python -m engine.macro_regime
 
