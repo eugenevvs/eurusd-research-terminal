@@ -87,32 +87,63 @@ def _session():
     session.headers.update({"User-Agent":"EURUSD-Research-Terminal/1.0"})
     return session
 
+
 def _fetch_fred(series_id):
-    response = _session().get(
-        FRED_URL,
-        params={
-            "id": series_id,
-            "cosd": "2010-01-01",
-        },
-        timeout=(15, 120),
-    )
-    response.raise_for_status()
+    import time
 
-    frame = pd.read_csv(StringIO(response.text))
+    session = _session()
+    last_error = None
 
-    if frame.shape[1] < 2:
-        raise ValueError(f"Unexpected FRED CSV format: {series_id}")
+    for attempt in range(3):
+        try:
+            response = session.get(
+                FRED_URL,
+                params={
+                    "id": series_id,
+                    "cosd": "2015-01-01",
+                },
+                timeout=(15, 35),
+            )
+            response.raise_for_status()
 
-    frame = frame.iloc[:, :2].copy()
-    frame.columns = ["date", "value"]
-    frame["date"] = pd.to_datetime(frame["date"], errors="coerce")
-    frame["value"] = pd.to_numeric(frame["value"], errors="coerce")
-    frame = frame.dropna().sort_values("date")
+            frame = pd.read_csv(StringIO(response.text))
 
-    if frame.empty:
-        raise ValueError(f"No FRED observations: {series_id}")
+            if frame.shape[1] < 2:
+                raise ValueError(
+                    f"Unexpected FRED CSV format: {series_id}"
+                )
 
-    return pd.Series(frame["value"].to_numpy(), index=frame["date"])
+            frame = frame.iloc[:, :2].copy()
+            frame.columns = ["date", "value"]
+            frame["date"] = pd.to_datetime(
+                frame["date"], errors="coerce"
+            )
+            frame["value"] = pd.to_numeric(
+                frame["value"], errors="coerce"
+            )
+            frame = frame.dropna().sort_values("date")
+
+            if frame.empty:
+                raise ValueError(
+                    f"No FRED observations: {series_id}"
+                )
+
+            return pd.Series(
+                frame["value"].to_numpy(),
+                index=frame["date"]
+            )
+
+        except Exception as exc:
+            last_error = exc
+            LOG.warning(
+                "FRED %s attempt %s failed: %s",
+                series_id, attempt + 1, exc
+            )
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+
+    raise last_error
+
 
 def _fetch_ecb(series_id):
     flow, key = series_id.split(".", 1)
