@@ -95,6 +95,12 @@ header{gap:12px}
 @media(max-width:1000px){.cross-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.cross-grid,.context-grid{grid-template-columns:1fr 1fr}header{height:auto;min-height:66px;flex-wrap:wrap;padding:12px 15px}.lang-switch{margin:0}.status{font-size:9px}}
 
+
+.metric-row span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+#macro-status{white-space:nowrap}
+.macro-value-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.macro-value-wrap strong{font-weight:600;color:var(--amber)}
+.macro-meta{font-size:9px;color:var(--muted);font-weight:400}
 </style>
 </head>
 <body>
@@ -157,26 +163,44 @@ header{gap:12px}
 
 <section id="macro">
   <div class="section-title">02 / Macro analysis</div>
+  <div class="topline">
+    <div>
+      <h1 style="font-size:18px">US / Euro Area macro regime</h1>
+      <div class="subtitle" id="macro-updated">Loading latest macro observations…</div>
+    </div>
+    <div class="tag" id="macro-status">LOADING</div>
+  </div>
+
   <div class="two">
     <div class="panel">
-      <h3>Monetary policy differential</h3>
-      <p>Comparison of the ECB and Federal Reserve policy stance. The objective is to understand the relative attractiveness of EUR and USD, not simply compare nominal interest rates.</p>
-      <div class="metric-row"><span>ECB policy rate</span><span>Awaiting data</span></div>
-      <div class="metric-row"><span>Federal Reserve rate</span><span>Awaiting data</span></div>
-      <div class="metric-row"><span>Rate differential</span><span>Awaiting calculation</span></div>
+      <h3>United States</h3>
+      <div class="metric-row"><span>Fed funds effective rate</span><span class="macro-value-wrap"><strong id="macro-us-policy">—</strong><small id="macro-us-policy-date" class="macro-meta">—</small></span></div>
+      <div class="metric-row"><span>Inflation · CPI YoY</span><span class="macro-value-wrap"><strong id="macro-us-inflation">—</strong><small id="macro-us-inflation-date" class="macro-meta">—</small></span></div>
+      <div class="metric-row"><span>Unemployment</span><span class="macro-value-wrap"><strong id="macro-us-unemployment">—</strong><small id="macro-us-unemployment-date" class="macro-meta">—</small></span></div>
+      <div class="metric-row"><span>Industrial production YoY</span><span class="macro-value-wrap"><strong id="macro-us-ip">—</strong><small id="macro-us-ip-date" class="macro-meta">—</small></span></div>
     </div>
     <div class="panel">
-      <h3>Inflation and economic growth</h3>
-      <p>Assessment of relative inflation pressure, economic momentum and central-bank reaction functions.</p>
-      <div class="metric-row"><span>Eurozone inflation</span><span>Awaiting data</span></div>
-      <div class="metric-row"><span>US inflation</span><span>Awaiting data</span></div>
-      <div class="metric-row"><span>Growth differential</span><span>Awaiting calculation</span></div>
+      <h3>Euro Area</h3>
+      <div class="metric-row"><span>ECB main refinancing rate</span><span class="macro-value-wrap"><strong id="macro-ea-policy">—</strong><small id="macro-ea-policy-date" class="macro-meta">—</small></span></div>
+      <div class="metric-row"><span>Inflation · HICP YoY</span><span class="macro-value-wrap"><strong id="macro-ea-inflation">—</strong><small id="macro-ea-inflation-date" class="macro-meta">—</small></span></div>
+      <div class="metric-row"><span>Unemployment</span><span class="macro-value-wrap"><strong id="macro-ea-unemployment">—</strong><small id="macro-ea-unemployment-date" class="macro-meta">—</small></span></div>
+      <div class="metric-row"><span>Industrial production YoY</span><span class="macro-value-wrap"><strong id="macro-ea-ip">—</strong><small id="macro-ea-ip-date" class="macro-meta">—</small></span></div>
     </div>
   </div>
+
   <div class="panel">
-    <h3>Macro interpretation</h3>
-    <p>This module will combine macroeconomic indicators into a documented analytical narrative. It will distinguish observed data, market expectations and analytical interpretation.</p>
-    <p><b>Important:</b> A macroeconomic advantage does not automatically imply an immediate price movement. Expectations, positioning and changes in the market regime can alter the transmission mechanism.</p>
+    <h3>Monetary policy differential</h3>
+    <p>Difference between the US effective federal funds rate and the ECB main refinancing operations rate. This is a descriptive comparison, not a standalone EUR/USD signal.</p>
+    <div class="metric-row"><span>US minus Euro Area</span><span id="macro-rate-differential">—</span></div>
+    <div class="cross-foot" id="macro-rate-note">—</div>
+  </div>
+
+  <div class="panel">
+    <h3>Macro data quality</h3>
+    <div class="metric-row"><span>Data status</span><span id="macro-data-status">—</span></div>
+    <div class="metric-row"><span>Data errors</span><span id="macro-data-errors">—</span></div>
+    <p id="macro-method-note">Observation dates and source information will appear with each indicator.</p>
+    <p><b>Timing limitation:</b> Availability dates are estimated conservative lags, not verified official release timestamps. Historical vintages are not verified; revised data must not be treated as point-in-time backtest inputs.</p>
   </div>
 </section>
 
@@ -456,7 +480,26 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
     "Data quality and model limitations":"Качество данных и ограничения модели",
     "Every future data feed must include its source, timestamp, frequency, units and missing-data handling. Revised macroeconomic releases must be distinguished from the values originally available to a trader at the time.":"Каждый источник данных должен сопровождаться указанием источника, временной метки, частоты, единиц измерения и обработки пропусков. Пересмотренные макроэкономические публикации необходимо отличать от значений, доступных трейдеру в тот момент.",
     "Historical testing must avoid look-ahead bias and survivorship bias. A metric's usefulness must be evaluated out of sample wherever possible.":"При историческом тестировании необходимо исключать смещение заглядывания вперёд и смещение выжившего. Полезность метрики по возможности следует оценивать вне обучающей выборки.",
-    "EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version":"АНАЛИТИЧЕСКИЙ ТЕРМИНАЛ EUR/USD · Независимая аналитическая система · Начальная версия"
+    "EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version":"АНАЛИТИЧЕСКИЙ ТЕРМИНАЛ EUR/USD · Независимая аналитическая система · Начальная версия",
+    "US / Euro Area macro regime":"Макрорежим США / еврозоны",
+    "Loading latest macro observations…":"Загрузка последних макроданных…",
+    "United States":"США",
+    "Euro Area":"Еврозона",
+    "Fed funds effective rate":"Эффективная ставка федеральных фондов",
+    "Inflation · CPI YoY":"Инфляция · CPI г/г",
+    "Unemployment":"Безработица",
+    "Industrial production YoY":"Промышленное производство г/г",
+    "ECB main refinancing rate":"Ставка основных операций рефинансирования ЕЦБ",
+    "Inflation · HICP YoY":"Инфляция · HICP г/г",
+    "Monetary policy differential":"Разница денежно-кредитной политики",
+    "Difference between the US effective federal funds rate and the ECB main refinancing operations rate. This is a descriptive comparison, not a standalone EUR/USD signal.":"Разница между эффективной ставкой федеральных фондов США и ставкой основных операций рефинансирования ЕЦБ. Это описательное сравнение, а не самостоятельный сигнал по EUR/USD.",
+    "US minus Euro Area":"США минус еврозона",
+    "Macro data quality":"Качество макроданных",
+    "Data status":"Статус данных",
+    "Data errors":"Ошибки данных",
+    "Observation dates and source information will appear with each indicator.":"Для каждого показателя отображаются дата наблюдения и источник данных.",
+    "Timing limitation:":"Ограничение по времени:",
+    "Availability dates are estimated conservative lags, not verified official release timestamps. Historical vintages are not verified; revised data must not be treated as point-in-time backtest inputs.":"Даты доступности являются консервативными оценками, а не подтверждёнными временными метками публикаций. Исторические версии не проверены; пересмотренные данные нельзя считать значениями, доступными на тот момент для бэктестинга."
   };
   const crossTranslations = {
     "US Dollar Index":"Индекс доллара США","S&P 500":"Индекс S&P 500",
@@ -545,6 +588,118 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
     }catch(e){cards.innerHTML=`<div class="panel">Cross-asset data could not be loaded: ${e.message}</div>`;status.textContent="Check public_data/latest_analysis.json and the deployed site path.";if(window.translateCrossAsset)window.translateCrossAsset(document.getElementById("cross-asset"));}
   }
   load();
+})();
+</script>
+
+
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const translations = {
+    "Fed funds effective rate":"Эффективная ставка федеральных фондов",
+    "Inflation · CPI YoY":"Инфляция · CPI г/г",
+    "Unemployment":"Безработица",
+    "Industrial production YoY":"Промышленное производство г/г",
+    "ECB main refinancing rate":"Ставка основных операций рефинансирования ЕЦБ",
+    "Inflation · HICP YoY":"Инфляция · HICP г/г",
+    "US minus Euro Area":"США минус еврозона",
+    "Data status":"Статус данных",
+    "Data errors":"Ошибки данных",
+    "Loading latest macro observations…":"Загрузка последних макроданных…",
+    "All 8 indicators loaded":"Загружены все 8 показателей",
+    "Partial data":"Данные загружены частично",
+    "No macro data":"Макроданные отсутствуют",
+    "No errors":"Нет ошибок",
+    "Unavailable":"Недоступно",
+    "Estimated availability":"Расчётная дата доступности",
+    "Observation":"Наблюдение",
+    "Source":"Источник",
+    "Macro data loaded. Values are descriptive context, not trading signals.":"Макроданные загружены. Значения являются аналитическим контекстом, а не торговыми сигналами.",
+    "Historical vintages are not verified.":"Исторические версии данных не проверены."
+  };
+
+  function text(id, value) {
+    const el = byId(id);
+    if (el) el.textContent = value;
+  }
+
+  function localized(value) {
+    return document.documentElement.lang === "ru" ? (translations[value] || value) : value;
+  }
+
+  function fmt(metric) {
+    if (!metric || metric.value === null || metric.value === undefined || !Number.isFinite(Number(metric.value))) {
+      return localized("Unavailable");
+    }
+    return `${Number(metric.value).toFixed(2)}%`;
+  }
+
+  function dateLine(metric) {
+    if (!metric) return "";
+    const date = metric.observation_period || "—";
+    const provider = metric.provider || "—";
+    return `${localized("Observation")}: ${date} · ${localized("Source")}: ${provider}`;
+  }
+
+  function setMetric(valueId, metric) {
+    text(valueId, fmt(metric));
+    const el = byId(valueId);
+    if (el && metric) el.title = dateLine(metric);
+    text(valueId + "-date", metric && metric.observation_period ? metric.observation_period : "—");
+  }
+
+  async function loadMacro() {
+    try {
+      const response = await fetch("./public_data/latest_macro_regime.json?ts=" + Date.now(), {cache:"no-store"});
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const data = await response.json();
+      const us = data.regions?.US || {};
+      const ea = data.regions?.EA || {};
+
+      setMetric("macro-us-policy", us.policy_rate);
+      setMetric("macro-us-inflation", us.inflation_yoy);
+      setMetric("macro-us-unemployment", us.unemployment);
+      setMetric("macro-us-ip", us.industrial_production_yoy);
+
+      setMetric("macro-ea-policy", ea.policy_rate);
+      setMetric("macro-ea-inflation", ea.inflation_yoy);
+      setMetric("macro-ea-unemployment", ea.unemployment);
+      setMetric("macro-ea-ip", ea.industrial_production_yoy);
+
+      const differential = data.comparisons?.policy_rate_differential_us_minus_ea_pct;
+      text("macro-rate-differential",
+        Number.isFinite(Number(differential)) ? `${Number(differential) > 0 ? "+" : ""}${Number(differential).toFixed(2)} pp` : "—"
+      );
+
+      const count = [...Object.values(us), ...Object.values(ea)]
+        .filter(item => item && item.value !== null && item.value !== undefined).length;
+      const errors = Object.keys(data.data_errors || {}).length;
+      const status = data.status === "OK" && count === 8
+        ? "All 8 indicators loaded"
+        : count > 0 ? "Partial data" : "No macro data";
+
+      text("macro-status", data.status || "UNKNOWN");
+      text("macro-data-status", `${localized(status)} · ${count}/8`);
+      text("macro-data-errors", errors === 0 ? localized("No errors") : String(errors));
+      text("macro-updated", `Updated: ${data.generated_at_utc || "—"} · ${count}/8 indicators`);
+      text("macro-rate-note", localized("Macro data loaded. Values are descriptive context, not trading signals."));
+
+      const timing = data.methodology?.publication_timing || "";
+      const vintages = data.methodology?.vintages || "";
+      text("macro-method-note", [timing, vintages].filter(Boolean).join(" · "));
+      if (document.documentElement.lang === "ru") {
+        const note = byId("macro-method-note");
+        if (note) note.textContent = "Сроки доступности являются оценочными, а исторические версии данных не проверены.";
+      }
+    } catch (error) {
+      text("macro-status", "ERROR");
+      text("macro-updated", "Macro data could not be loaded: " + error.message);
+      text("macro-data-status", localized("Unavailable"));
+      text("macro-data-errors", error.message);
+    }
+  }
+
+  loadMacro();
 })();
 </script>
 
