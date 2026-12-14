@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-14T13:46:52.908149+00:00",
+  "generated_at_utc": "2026-12-14T13:55:42.818240+00:00",
   "version": "1.0",
   "frequency": "monthly_or_policy_update",
   "status": "PARTIAL",
@@ -10,28 +10,28 @@
         "provider": "FRED",
         "series_id": "FEDFUNDS",
         "value": null,
-        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
+        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120)"
       },
       "inflation_yoy": {
         "label": "US CPI YoY",
         "provider": "FRED",
         "series_id": "CPIAUCSL",
         "value": null,
-        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
+        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120)"
       },
       "unemployment": {
         "label": "US unemployment rate",
         "provider": "FRED",
         "series_id": "UNRATE",
         "value": null,
-        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
+        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120)"
       },
       "industrial_production_yoy": {
         "label": "US industrial production YoY",
         "provider": "FRED",
         "series_id": "INDPRO",
         "value": null,
-        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
+        "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120)"
       }
     },
     "EA": {
@@ -93,9 +93,9 @@
     "interpretation": "Descriptive macro context only; not a trading signal"
   },
   "data_errors": {
-    "US.policy_rate": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
-    "US.inflation_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
-    "US.unemployment": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)",
-    "US.industrial_production_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=40)"
+    "US.policy_rate": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120)",
+    "US.inflation_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120)",
+    "US.unemployment": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120)",
+    "US.industrial_production_yoy": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=120)"
   }
 }
