@@ -1,3 +1,99 @@
+from __future__ import annotations
+"""Macro Regime v1. Observation availability dates are estimates, not official
+release timestamps. Historical vintages are not verified; do not use this
+output as point-in-time backtest data.
+"""
+from datetime import datetime, timezone
+from io import StringIO
+from pathlib import Path
+import json
+import logging
+import pandas as pd
+import requests
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT_DIR = ROOT / "data" / "macro"
+PUBLIC_DIR = ROOT / "public_data"
+FRED_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+ECB_URL = "https://data-api.ecb.europa.eu/service/data"
+EUROSTAT_URL = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data"
+TIMEOUT = 40
+LOG = logging.getLogger(__name__)
+
+SERIES = {
+    "US": {
+        "policy_rate": {"provider":"FRED","id":"FEDFUNDS","label":"Fed funds effective rate","lag_days":5,"frequency":"monthly"},
+        "inflation_yoy": {"provider":"FRED","id":"CPIAUCSL","label":"US CPI YoY","lag_days":16,"transform":"yoy","frequency":"monthly"},
+        "unemployment": {"provider":"FRED","id":"UNRATE","label":"US unemployment rate","lag_days":8,"frequency":"monthly"},
+        "industrial_production_yoy": {"provider":"FRED","id":"INDPRO","label":"US industrial production YoY","lag_days":18,"transform":"yoy","frequency":"monthly"},
+    },
+    "EA": {
+        "policy_rate": {"provider":"ECB","id":"FM.B.U2.EUR.4F.KR.MRR_FR.LEV","label":"ECB main refinancing operations rate","lag_days":0,"frequency":"daily"},
+        "inflation_yoy": {"provider":"Eurostat","id":"prc_hicp_manr","label":"Euro area HICP annual rate","params":{"geo":"EA20","coicop":"CP00","unit":"RCH_A"},"lag_days":18,"frequency":"monthly"},
+        "unemployment": {"provider":"Eurostat","id":"une_rt_m","label":"Euro area unemployment rate","params":{"geo":"EA20","sex":"T","age":"Y15-74","unit":"PC_ACT"},"lag_days":20,"frequency":"monthly"},
+        "industrial_production_yoy": {"provider":"Eurostat","id":"sts_inpr_m","label":"Euro area industrial production index","params":{"geo":"EA20","nace_r2":"B-D","s_adj":"SCA","unit":"I21"},"lag_days":45,"frequency":"monthly"},
+    },
+}
+
+def _session():
+    session = requests.Session()
+    session.headers.update({"User-Agent":"EURUSD-Research-Terminal/1.0"})
+    return session
+
+def _fetch_fred(series_id):
+    response = _session().get(FRED_URL, params={"id":series_id}, timeout=TIMEOUT)
+    response.raise_for_status()
+    frame = pd.read_csv(StringIO(response.text))
+    if frame.shape[1] < 2:
+        raise ValueError(f"Unexpected FRED CSV format: {series_id}")
+    frame = frame.iloc[:, :2].copy()
+    frame.columns = ["date","value"]
+    frame["date"] = pd.to_datetime(frame["date"], errors="coerce")
+    frame["value"] = pd.to_numeric(frame["value"], errors="coerce")
+    frame = frame.dropna().sort_values("date")
+    return pd.Series(frame["value"].to_numpy(), index=frame["date"])
+
+def _fetch_ecb(flow_key):
+    response = _session().get(
+        f"{ECB_URL}/{flow_key}",
+        params={"format":"csvdata","startPeriod":"1999-01"},
+        timeout=TIMEOUT,
+    )
+    response.raise_for_status()
+    frame = pd.read_csv(StringIO(response.text))
+    time_col = next((c for c in frame.columns if c.upper()=="TIME_PERIOD"), None)
+    value_col = next((c for c in frame.columns if c.upper()=="OBS_VALUE"), None)
+    if time_col is None or value_col is None:
+        raise ValueError("ECB response lacks TIME_PERIOD or OBS_VALUE")
+    dates = pd.to_datetime(frame[time_col], errors="coerce")
+    values = pd.to_numeric(frame[value_col], errors="coerce")
+    return pd.Series(values.to_numpy(), index=dates).dropna().sort_index()
+
+def _fetch_eurostat(dataset, params):
+    response = _session().get(
+        f"{EUROSTAT_URL}/{dataset}", params=params, timeout=TIMEOUT
+    )
+    response.raise_for_status()
+    payload = response.json()
+    dims, sizes = payload.get("id", []), payload.get("size", [])
+    if "time" not in dims:
+        raise ValueError(f"Eurostat response has no time dimension: {dataset}")
+    time_pos = dims.index("time")
+    other_count = 1
+    for pos, size in enumerate(sizes):
+        if pos != time_pos:
+            other_count *= int(size)
+    if other_count != 1:
+        raise ValueError(f"Eurostat returned {other_count} series; expected 1")
+    time_index = payload["dimension"]["time"]["category"]["index"]
+    periods = [k for k,_ in sorted(time_index.items(), key=lambda item:item[1])]
+    raw = payload.get("value", {})
+    values = []
+    for pos in range(int(sizes[time_pos])):
+        value = raw.get(str(pos)) if isinstance(raw,dict) else (raw[pos] if pos<len(raw) else None)
+        values.append(pd.to_numeric(value, errors="coerce"))
+    dates = pd.to_datetime(periods, errors="coerce")
+    return pd.Series(values, index=dates).dropna().sort_index()
 
 def _fetch_series(meta):
     provider = meta["provider"]
