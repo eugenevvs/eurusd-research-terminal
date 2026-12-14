@@ -1,1 +1,313 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EUR/USD Research Terminal</title>
+<style>
+:root {
+  --bg:#090e16; --panel:#111a27; --panel2:#0d1520;
+  --border:#243246; --text:#e5edf7; --muted:#8494a9;
+  --blue:#65a9ff; --green:#42c99a; --red:#f07878;
+  --amber:#e9b968;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{height:66px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 30px;background:#0b121d}
+.brand{font-size:15px;font-weight:700;letter-spacing:1.5px}
+.brand span{color:var(--blue)}
+.status{font-size:11px;color:var(--amber);letter-spacing:1px}
+.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 66px)}
+aside{border-right:1px solid var(--border);padding:25px 14px}
+.nav-label{font-size:10px;color:var(--muted);letter-spacing:1.5px;
+  padding:12px 10px}
+nav a{display:block;padding:12px 10px;margin:3px 0;border-radius:5px;
+  color:#aab9ca;text-decoration:none;font-size:13px}
+nav a:hover,nav a.active{background:#18283c;color:var(--blue)}
+main{padding:30px;max-width:1500px;width:100%;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:15px;margin-bottom:25px}
+h1{font-size:23px;margin:0 0 7px;font-weight:600}
+.subtitle{font-size:12px;color:var(--muted)}
+.tag{font-size:10px;color:var(--amber);border:1px solid #725d36;
+  padding:6px 9px;border-radius:3px}
+.section-title{font-size:12px;letter-spacing:1.4px;color:#aab9ca;
+  margin:30px 0 13px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--border);
+  border-radius:7px;padding:17px;min-width:0}
+.card-label{font-size:11px;color:var(--muted);margin-bottom:13px}
+.value{font-size:21px;font-weight:600;letter-spacing:.2px}
+.pending{font-size:13px;color:var(--amber);font-weight:500}
+.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
+.panel{background:var(--panel);border:1px solid var(--border);
+  border-radius:7px;padding:20px;margin-bottom:14px}
+.panel h3{font-size:14px;margin:0 0 10px;font-weight:600}
+.panel p{font-size:12px;line-height:1.7;color:#aab9ca;margin:7px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.metric-row{display:flex;justify-content:space-between;gap:15px;
+  padding:12px 0;border-bottom:1px solid var(--border);font-size:12px}
+.metric-row:last-child{border:0}
+.metric-row span:first-child{color:#aab9ca}
+.metric-row span:last-child{color:var(--amber)}
+details{border-top:1px solid var(--border);padding:12px 0}
+summary{cursor:pointer;font-size:12px;color:var(--blue)}
+details p{margin:10px 0 2px!important}
+.formula{font-family:monospace;color:#d5e5f8!important;
+  background:#0a111b;padding:10px;border-radius:4px}
+footer{padding:25px 0;color:#65758a;font-size:10px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ .layout{grid-template-columns:1fr}
+ aside{border-right:0;border-bottom:1px solid var(--border);padding:8px}
+ nav{display:flex;overflow-x:auto}
+ nav a{white-space:nowrap;padding:10px}
+ .nav-label{display:none}
+ main{padding:20px 14px}
+ .two{grid-template-columns:1fr}
+ header{padding:0 15px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">FX <span>RESEARCH</span> TERMINAL</div>
+  <div class="status">● RESEARCH ENVIRONMENT / DATA NOT CONNECTED</div>
+</header>
+
+<div class="layout">
+<aside>
+  <div class="nav-label">RESEARCH MODULES</div>
+  <nav>
+    <a class="active" href="#overview">Overview</a>
+    <a href="#macro">Macro Analysis</a>
+    <a href="#regime">Market Regime</a>
+    <a href="#technical">Technical Analysis</a>
+    <a href="#exposure">Exposure Management</a>
+    <a href="#methodology">Methodology</a>
+  </nav>
+</aside>
+
+<main>
+<section id="overview">
+  <div class="topline">
+    <div>
+      <h1>EUR/USD Research Dashboard</h1>
+      <div class="subtitle">Macro environment · Market structure · Portfolio exposure</div>
+    </div>
+    <div class="tag">INITIAL FRAMEWORK — NO LIVE DATA</div>
+  </div>
+
+  <div class="section-title">01 / Market snapshot</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-label">EUR/USD SPOT</div>
+      <div class="pending">Awaiting data</div>
+      <div class="note">Latest available market quote.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">MACRO BIAS</div>
+      <div class="pending">Not assessed</div>
+      <div class="note">Relative fundamental outlook for EUR and USD.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">MARKET REGIME</div>
+      <div class="pending">Not classified</div>
+      <div class="note">Trend, range, volatility and transition state.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">PORTFOLIO EXPOSURE</div>
+      <div class="pending">No account data</div>
+      <div class="note">Gross and net directional exposure.</div>
+    </div>
+  </div>
+</section>
+
+<section id="macro">
+  <div class="section-title">02 / Macro analysis</div>
+  <div class="two">
+    <div class="panel">
+      <h3>Monetary policy differential</h3>
+      <p>Comparison of the ECB and Federal Reserve policy stance. The objective is to understand the relative attractiveness of EUR and USD, not simply compare nominal interest rates.</p>
+      <div class="metric-row"><span>ECB policy rate</span><span>Awaiting data</span></div>
+      <div class="metric-row"><span>Federal Reserve rate</span><span>Awaiting data</span></div>
+      <div class="metric-row"><span>Rate differential</span><span>Awaiting calculation</span></div>
+    </div>
+    <div class="panel">
+      <h3>Inflation and economic growth</h3>
+      <p>Assessment of relative inflation pressure, economic momentum and central-bank reaction functions.</p>
+      <div class="metric-row"><span>Eurozone inflation</span><span>Awaiting data</span></div>
+      <div class="metric-row"><span>US inflation</span><span>Awaiting data</span></div>
+      <div class="metric-row"><span>Growth differential</span><span>Awaiting calculation</span></div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Macro interpretation</h3>
+    <p>This module will combine macroeconomic indicators into a documented analytical narrative. It will distinguish observed data, market expectations and analytical interpretation.</p>
+    <p><b>Important:</b> A macroeconomic advantage does not automatically imply an immediate price movement. Expectations, positioning and changes in the market regime can alter the transmission mechanism.</p>
+  </div>
+</section>
+
+<section id="regime">
+  <div class="section-title">03 / Market regime detection</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-label">TREND STATE</div>
+      <div class="pending">Unclassified</div>
+      <div class="note">Directional structure and persistence.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">VOLATILITY STATE</div>
+      <div class="pending">Unclassified</div>
+      <div class="note">Relative volatility compared with historical observations.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">MOMENTUM</div>
+      <div class="pending">Unclassified</div>
+      <div class="note">Strength and direction of recent price movement.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">REGIME TRANSITION</div>
+      <div class="pending">Not detected</div>
+      <div class="note">Potential change from one market state to another.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Regime framework</h3>
+    <p>The system will investigate four broad states: trending market, range-bound market, volatility expansion and volatility contraction. These are analytical categories, not assumptions that markets always fit neatly into four states.</p>
+    <p>Classification will use historical price data and multiple independent measurements. Thresholds must be tested and calibrated rather than selected arbitrarily.</p>
+  </div>
+</section>
+
+<section id="technical">
+  <div class="section-title">04 / Technical analysis</div>
+  <div class="panel">
+    <h3>Indicator library</h3>
+    <div class="metric-row"><span>SMA 20 / 50 / 90</span><span>Awaiting calculation</span></div>
+    <div class="metric-row"><span>Bollinger Bands</span><span>Awaiting calculation</span></div>
+    <div class="metric-row"><span>ATR — Average True Range</span><span>Awaiting calculation</span></div>
+    <div class="metric-row"><span>ADX — Trend strength</span><span>Awaiting calculation</span></div>
+    <div class="metric-row"><span>Stochastic Oscillator</span><span>Awaiting calculation</span></div>
+    <div class="metric-row"><span>Rainbow structure</span><span>Awaiting calculation</span></div>
+    <p>Indicators will be evaluated as evidence about market conditions. No indicator will be treated as an independent buy or sell signal by default.</p>
+  </div>
+</section>
+
+<section id="exposure">
+  <div class="section-title">05 / Exposure management</div>
+  <div class="grid">
+    <div class="card">
+      <div class="card-label">GROSS EXPOSURE</div>
+      <div class="pending">No account data</div>
+      <div class="note">Total absolute directional exposure.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">NET EXPOSURE</div>
+      <div class="pending">No account data</div>
+      <div class="note">Long exposure minus short exposure.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">DRAWDOWN</div>
+      <div class="pending">No account data</div>
+      <div class="note">Decline from a previous equity peak.</div>
+    </div>
+    <div class="card">
+      <div class="card-label">POSITION CONCENTRATION</div>
+      <div class="pending">No account data</div>
+      <div class="note">Distribution of exposure across positions.</div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Portfolio-level decision framework</h3>
+    <p>The purpose is to evaluate whether current exposure is consistent with the macro thesis and the observed market regime.</p>
+    <p>The analysis will distinguish the decision to establish a directional view from the decision to increase, reduce or maintain exposure. These are separate decisions.</p>
+  </div>
+</section>
+
+<section id="methodology">
+  <div class="section-title">06 / Methodology & metric documentation</div>
+  <div class="panel">
+    <h3>How to interpret the terminal</h3>
+    <p>Every metric will have a definition, calculation method, data source, observation frequency, interpretation and limitations. The documentation below establishes the initial definitions.</p>
+
+    <details>
+      <summary>Gross Exposure — what does it measure?</summary>
+      <p>The total absolute size of all open positions. It measures the overall scale of market exposure without allowing opposing positions to cancel each other out.</p>
+      <p class="formula">Gross Exposure = Σ |Position Size|</p>
+      <p>For positions in different instruments or currencies, sizes must first be converted into a common exposure unit, such as base-currency notional or account-currency risk.</p>
+    </details>
+
+    <details>
+      <summary>Net Exposure — what does it measure?</summary>
+      <p>The signed sum of directional positions. It estimates the portfolio's net directional commitment.</p>
+      <p class="formula">Net Exposure = Long Exposure − Short Exposure</p>
+      <p>Gross and net exposure answer different questions. A portfolio can have low net exposure but high gross exposure when large opposing positions exist.</p>
+    </details>
+
+    <details>
+      <summary>Drawdown — how is it calculated?</summary>
+      <p>Drawdown measures the decline in equity from a previous high-water mark.</p>
+      <p class="formula">Drawdown % = (Current Equity − Peak Equity) / Peak Equity × 100</p>
+      <p>It should be calculated from equity, including floating profit and loss, when the objective is to measure the actual account-level decline.</p>
+    </details>
+
+    <details>
+      <summary>SMA — Simple Moving Average</summary>
+      <p>The arithmetic average of closing prices over a specified number of observations.</p>
+      <p class="formula">SMA(n) = Σ Close(i) / n</p>
+      <p>Different periods describe different horizons. A moving average is lagging by construction and should not be interpreted as a forecast.</p>
+    </details>
+
+    <details>
+      <summary>Bollinger Bands — volatility envelope</summary>
+      <p>A moving average with upper and lower bands based on standard deviation.</p>
+      <p class="formula">Upper = SMA(n) + k × StdDev(n)<br>Lower = SMA(n) − k × StdDev(n)</p>
+      <p>Band width can help describe volatility expansion or contraction. Touching a band is not, by itself, evidence of a reversal.</p>
+    </details>
+
+    <details>
+      <summary>ATR — Average True Range</summary>
+      <p>Measures the average range of price movement, accounting for gaps between bars.</p>
+      <p class="formula">TR = max(High−Low, |High−PrevClose|, |Low−PrevClose|)</p>
+      <p>ATR measures volatility, not direction. Its value depends on the instrument's quote scale and the selected timeframe.</p>
+    </details>
+
+    <details>
+      <summary>ADX — Average Directional Index</summary>
+      <p>Measures the strength of a directional trend without indicating whether that trend is bullish or bearish.</p>
+      <p>It is derived from smoothed positive and negative directional movement. Its interpretation depends on the period and historical context.</p>
+    </details>
+
+    <details>
+      <summary>Stochastic Oscillator</summary>
+      <p>Compares the latest closing price with the high-low range over a selected lookback period.</p>
+      <p class="formula">%K = 100 × (Close − Lowest Low) / (Highest High − Lowest Low)</p>
+      <p>It describes the location of the close within the recent range. Overbought and oversold readings can persist during strong trends.</p>
+    </details>
+
+    <details>
+      <summary>Market regime — what is it?</summary>
+      <p>A description of the prevailing statistical and structural conditions of the market: trend, range, volatility and transitions between states.</p>
+      <p>Regime detection is a model-based classification, not a directly observable fact. Its reliability must be assessed against historical data and alternative definitions.</p>
+    </details>
+
+    <details>
+      <summary>Data quality and model limitations</summary>
+      <p>Every future data feed must include its source, timestamp, frequency, units and missing-data handling. Revised macroeconomic releases must be distinguished from the values originally available to a trader at the time.</p>
+      <p>Historical testing must avoid look-ahead bias and survivorship bias. A metric's usefulness must be evaluated out of sample wherever possible.</p>
+    </details>
+  </div>
+</section>
+
+<footer>
+EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
+</footer>
+</main>
+</div>
+</body>
+</html>
+
