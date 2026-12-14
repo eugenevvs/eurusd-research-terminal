@@ -100,20 +100,36 @@ def _fetch_fred(series_id):
     frame = frame.dropna().sort_values("date")
     return pd.Series(frame["value"].to_numpy(), index=frame["date"])
 
-def _fetch_ecb(flow_key):
+def _fetch_ecb(series_id):
+    flow, key = series_id.split(".", 1)
+
     response = _session().get(
-        f"{ECB_URL}/{flow_key}",
-        params={"format":"csvdata","startPeriod":"1999-01"},
+        f"{ECB_URL}/{flow}/{key}",
+        params={
+            "format": "csvdata",
+            "startPeriod": "1999-01-01"
+        },
         timeout=TIMEOUT,
     )
     response.raise_for_status()
+
     frame = pd.read_csv(StringIO(response.text))
-    time_col = next((c for c in frame.columns if c.upper()=="TIME_PERIOD"), None)
-    value_col = next((c for c in frame.columns if c.upper()=="OBS_VALUE"), None)
+
+    time_col = next(
+        (c for c in frame.columns if c.upper() == "TIME_PERIOD"),
+        None
+    )
+    value_col = next(
+        (c for c in frame.columns if c.upper() == "OBS_VALUE"),
+        None
+    )
+
     if time_col is None or value_col is None:
         raise ValueError("ECB response lacks TIME_PERIOD or OBS_VALUE")
+
     dates = pd.to_datetime(frame[time_col], errors="coerce")
     values = pd.to_numeric(frame[value_col], errors="coerce")
+
     return pd.Series(values.to_numpy(), index=dates).dropna().sort_index()
 
 def _fetch_eurostat(dataset, params):
