@@ -112,6 +112,20 @@ header{gap:12px}
 .technical-foot{margin-top:10px}
 @media(max-width:700px){.technical-stack{max-width:58%;font-size:11px}}
 
+
+.technical-summary-grid{margin:12px 0 14px}
+.technical-summary-value{font-size:17px;line-height:1.3}
+.technical-summary-value.tone-bearish{color:var(--red)}
+.technical-summary-value.tone-bullish{color:var(--green)}
+.technical-summary-value.tone-warning{color:var(--amber)}
+.technical-summary-value.tone-neutral{color:var(--muted)}
+.technical-interpretation{margin-top:0}
+.technical-interpretation p{font-size:13px;line-height:1.75}
+.technical-details{background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:14px 18px;margin:0 0 14px}
+.technical-details summary{font-size:12px;font-weight:600}
+.technical-details .two{margin-top:14px}
+.technical-details .panel{margin-bottom:0}
+
 </style>
 </head>
 <body>
@@ -310,43 +324,75 @@ header{gap:12px}
     <div class="tag" id="technical-status">LOADING</div>
   </div>
 
-  <div class="two">
-    <div class="panel technical-panel">
-      <div class="technical-head"><h3>D1 · Daily</h3><span class="technical-date" id="technical-d1-date">—</span></div>
-      <div class="metric-row"><span>Close</span><strong id="technical-d1-close">—</strong></div>
-      <div class="metric-row"><span>SMA 20 / 50 / 90</span><span class="technical-stack" id="technical-d1-sma">—</span></div>
-      <div class="metric-row"><span>SMA structure</span><strong id="technical-d1-structure">—</strong></div>
-      <div class="metric-row"><span>Bollinger upper / middle / lower</span><span class="technical-stack" id="technical-d1-bb">—</span></div>
-      <div class="metric-row"><span>BB width</span><strong id="technical-d1-bb-width">—</strong></div>
-      <div class="metric-row"><span>BB %B</span><strong id="technical-d1-bb-percent">—</strong></div>
-      <div class="metric-row"><span>ATR (14)</span><strong id="technical-d1-atr">—</strong></div>
-      <div class="metric-row"><span>ATR (% of close)</span><strong id="technical-d1-atr-pct">—</strong></div>
-      <div class="metric-row"><span>ADX (14)</span><strong id="technical-d1-adx">—</strong></div>
-      <div class="metric-row"><span>+DI / −DI</span><strong id="technical-d1-di">—</strong></div>
-      <div class="metric-row"><span>ADX state</span><strong id="technical-d1-adx-state">—</strong></div>
-      <div class="metric-row"><span>Stochastic %K / %D</span><strong id="technical-d1-stoch">—</strong></div>
-      <div class="metric-row"><span>Stochastic zone</span><strong id="technical-d1-stoch-zone">—</strong></div>
-      <div class="technical-foot" id="technical-d1-bars">—</div>
+  <div class="grid technical-summary-grid">
+    <div class="card">
+      <div class="card-label" id="ta-trend-label">TREND STRUCTURE</div>
+      <div class="value technical-summary-value" id="ta-trend-value">—</div>
+      <div class="note" id="ta-trend-note">—</div>
     </div>
-
-    <div class="panel technical-panel">
-      <div class="technical-head"><h3>H4 · Four-hour</h3><span class="technical-date" id="technical-h4-date">—</span></div>
-      <div class="metric-row"><span>Close</span><strong id="technical-h4-close">—</strong></div>
-      <div class="metric-row"><span>SMA 20 / 50 / 90</span><span class="technical-stack" id="technical-h4-sma">—</span></div>
-      <div class="metric-row"><span>SMA structure</span><strong id="technical-h4-structure">—</strong></div>
-      <div class="metric-row"><span>Bollinger upper / middle / lower</span><span class="technical-stack" id="technical-h4-bb">—</span></div>
-      <div class="metric-row"><span>BB width</span><strong id="technical-h4-bb-width">—</strong></div>
-      <div class="metric-row"><span>BB %B</span><strong id="technical-h4-bb-percent">—</strong></div>
-      <div class="metric-row"><span>ATR (14)</span><strong id="technical-h4-atr">—</strong></div>
-      <div class="metric-row"><span>ATR (% of close)</span><strong id="technical-h4-atr-pct">—</strong></div>
-      <div class="metric-row"><span>ADX (14)</span><strong id="technical-h4-adx">—</strong></div>
-      <div class="metric-row"><span>+DI / −DI</span><strong id="technical-h4-di">—</strong></div>
-      <div class="metric-row"><span>ADX state</span><strong id="technical-h4-adx-state">—</strong></div>
-      <div class="metric-row"><span>Stochastic %K / %D</span><strong id="technical-h4-stoch">—</strong></div>
-      <div class="metric-row"><span>Stochastic zone</span><strong id="technical-h4-stoch-zone">—</strong></div>
-      <div class="technical-foot" id="technical-h4-bars">—</div>
+    <div class="card">
+      <div class="card-label" id="ta-volatility-label">VOLATILITY</div>
+      <div class="value technical-summary-value" id="ta-volatility-value">—</div>
+      <div class="note" id="ta-volatility-note">—</div>
+    </div>
+    <div class="card">
+      <div class="card-label" id="ta-momentum-label">MOMENTUM</div>
+      <div class="value technical-summary-value" id="ta-momentum-value">—</div>
+      <div class="note" id="ta-momentum-note">—</div>
+    </div>
+    <div class="card">
+      <div class="card-label" id="ta-alignment-label">D1 / H4 ALIGNMENT</div>
+      <div class="value technical-summary-value" id="ta-alignment-value">—</div>
+      <div class="note" id="ta-alignment-note">—</div>
     </div>
   </div>
+
+  <div class="panel technical-interpretation">
+    <h3 id="ta-interpretation-title">Technical interpretation</h3>
+    <p id="ta-interpretation">Waiting for technical data…</p>
+    <div class="technical-foot" id="ta-interpretation-caveat">Descriptive assessment, not a trading signal.</div>
+  </div>
+
+  <details class="technical-details">
+    <summary id="ta-details-summary">Show detailed indicator values · D1 and H4</summary>
+    <div class="two">
+      <div class="panel technical-panel">
+        <div class="technical-head"><h3>D1 · Daily</h3><span class="technical-date" id="technical-d1-date">—</span></div>
+        <div class="metric-row"><span>Close</span><strong id="technical-d1-close">—</strong></div>
+        <div class="metric-row"><span>SMA 20 / 50 / 90</span><span class="technical-stack" id="technical-d1-sma">—</span></div>
+        <div class="metric-row"><span>SMA structure</span><strong id="technical-d1-structure">—</strong></div>
+        <div class="metric-row"><span>Bollinger upper / middle / lower</span><span class="technical-stack" id="technical-d1-bb">—</span></div>
+        <div class="metric-row"><span>BB width</span><strong id="technical-d1-bb-width">—</strong></div>
+        <div class="metric-row"><span>BB %B</span><strong id="technical-d1-bb-percent">—</strong></div>
+        <div class="metric-row"><span>ATR (14)</span><strong id="technical-d1-atr">—</strong></div>
+        <div class="metric-row"><span>ATR (% of close)</span><strong id="technical-d1-atr-pct">—</strong></div>
+        <div class="metric-row"><span>ADX (14)</span><strong id="technical-d1-adx">—</strong></div>
+        <div class="metric-row"><span>+DI / −DI</span><strong id="technical-d1-di">—</strong></div>
+        <div class="metric-row"><span>ADX state</span><strong id="technical-d1-adx-state">—</strong></div>
+        <div class="metric-row"><span>Stochastic %K / %D</span><strong id="technical-d1-stoch">—</strong></div>
+        <div class="metric-row"><span>Stochastic zone</span><strong id="technical-d1-stoch-zone">—</strong></div>
+        <div class="technical-foot" id="technical-d1-bars">—</div>
+      </div>
+
+      <div class="panel technical-panel">
+        <div class="technical-head"><h3>H4 · Four-hour</h3><span class="technical-date" id="technical-h4-date">—</span></div>
+        <div class="metric-row"><span>Close</span><strong id="technical-h4-close">—</strong></div>
+        <div class="metric-row"><span>SMA 20 / 50 / 90</span><span class="technical-stack" id="technical-h4-sma">—</span></div>
+        <div class="metric-row"><span>SMA structure</span><strong id="technical-h4-structure">—</strong></div>
+        <div class="metric-row"><span>Bollinger upper / middle / lower</span><span class="technical-stack" id="technical-h4-bb">—</span></div>
+        <div class="metric-row"><span>BB width</span><strong id="technical-h4-bb-width">—</strong></div>
+        <div class="metric-row"><span>BB %B</span><strong id="technical-h4-bb-percent">—</strong></div>
+        <div class="metric-row"><span>ATR (14)</span><strong id="technical-h4-atr">—</strong></div>
+        <div class="metric-row"><span>ATR (% of close)</span><strong id="technical-h4-atr-pct">—</strong></div>
+        <div class="metric-row"><span>ADX (14)</span><strong id="technical-h4-adx">—</strong></div>
+        <div class="metric-row"><span>+DI / −DI</span><strong id="technical-h4-di">—</strong></div>
+        <div class="metric-row"><span>ADX state</span><strong id="technical-h4-adx-state">—</strong></div>
+        <div class="metric-row"><span>Stochastic %K / %D</span><strong id="technical-h4-stoch">—</strong></div>
+        <div class="metric-row"><span>Stochastic zone</span><strong id="technical-h4-stoch-zone">—</strong></div>
+        <div class="technical-foot" id="technical-h4-bars">—</div>
+      </div>
+    </div>
+  </details>
 
   <div class="panel">
     <h3>Rainbow structure</h3>
@@ -735,6 +781,15 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
     "Latest completed bars":"Последние завершённые бары",
     "Daily":"Дневной",
     "Four-hour":"Четырёхчасовой",
+    "TREND STRUCTURE":"СТРУКТУРА ТРЕНДА",
+    "VOLATILITY":"ВОЛАТИЛЬНОСТЬ",
+    "MOMENTUM":"ИМПУЛЬС",
+    "D1 / H4 ALIGNMENT":"СОГЛАСОВАННОСТЬ D1 / H4",
+    "Technical interpretation":"Техническая интерпретация",
+    "Waiting for technical data…":"Ожидание технических данных…",
+    "Descriptive assessment, not a trading signal.":"Описательная оценка, не торговый сигнал.",
+    "Show detailed indicator values · D1 and H4":"Показать подробные значения индикаторов · D1 и H4",
+    "Hide detailed indicator values · D1 and H4":"Скрыть подробные значения индикаторов · D1 и H4",
     "Indicator library":"Библиотека индикаторов",
     "Rainbow structure":"Структура Rainbow",
     "TK Rainbow":"TK Rainbow",
@@ -916,6 +971,97 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
     set(prefix+"bars", tr("Completed bars used: ","Использовано завершённых баров: ")+(data.bars_used ?? "—"));
   }
 
+
+  function tone(id, kind) {
+    const el = $(id);
+    if (!el) return;
+    el.classList.remove("tone-bearish","tone-bullish","tone-warning","tone-neutral");
+    el.classList.add("tone-"+kind);
+  }
+
+  function classifyTrend(x) {
+    const ma = x.moving_averages || {}, adx = x.adx || {};
+    if (ma.structure === "BEARISH_STACK" && Number(adx.value) >= 20 && Number(adx.minus_di) > Number(adx.plus_di)) return "bearish";
+    if (ma.structure === "BULLISH_STACK" && Number(adx.value) >= 20 && Number(adx.plus_di) > Number(adx.minus_di)) return "bullish";
+    return "neutral";
+  }
+
+  function updateSummary(d1, h4) {
+    const t1 = classifyTrend(d1), t4 = classifyTrend(h4);
+    const trText = {
+      bearish:["Bearish","Медвежий"],
+      bullish:["Bullish","Бычий"],
+      neutral:["Mixed / unconfirmed","Смешанный / не подтверждён"]
+    };
+    const lang = document.documentElement.lang === "ru" ? 1 : 0;
+    const trend = t1 === t4 ? t1 : "neutral";
+    set("ta-trend-value", trText[trend][lang]);
+    tone("ta-trend-value", trend === "bearish" ? "bearish" : trend === "bullish" ? "bullish" : "neutral");
+    set("ta-trend-note", tr(
+      `D1: ${trText[t1][0]} · H4: ${trText[t4][0]} · ADX and directional DI included`,
+      `D1: ${trText[t1][1]} · H4: ${trText[t4][1]} · Учитываются ADX и направленные DI`
+    ));
+
+    // Volatility is deliberately not assigned a high/low regime without historical percentile baselines.
+    set("ta-volatility-value", tr("Measured · no regime","Измерена · режим не задан"));
+    tone("ta-volatility-value","neutral");
+    set("ta-volatility-note", tr(
+      `BB width D1/H4: ${number(d1.bollinger?.width_pct,2)}% / ${number(h4.bollinger?.width_pct,2)}% · ATR D1/H4: ${number(d1.atr?.percent,2)}% / ${number(h4.atr?.percent,2)}%`,
+      `Ширина BB D1/H4: ${number(d1.bollinger?.width_pct,2)}% / ${number(h4.bollinger?.width_pct,2)}% · ATR D1/H4: ${number(d1.atr?.percent,2)}% / ${number(h4.atr?.percent,2)}%`
+    ));
+
+    const s1 = d1.stochastic || {}, s4 = h4.stochastic || {};
+    const h4Oversold = s4.zone === "OVERSOLD" || Number(s4.k) < 20;
+    const h4Overbought = s4.zone === "OVERBOUGHT" || Number(s4.k) > 80;
+    const d1Oversold = s1.zone === "OVERSOLD" || Number(s1.k) < 20;
+    const d1Overbought = s1.zone === "OVERBOUGHT" || Number(s1.k) > 80;
+    let momentum, momentumTone, momentumNote;
+    if (h4Oversold || h4Overbought || d1Oversold || d1Overbought) {
+      momentum = tr("Extended on one timeframe","Растянут на одном ТФ");
+      momentumTone = "warning";
+      momentumNote = tr(
+        `D1 Stochastic: ${number(s1.k,1)} · H4: ${number(s4.k,1)}. An extreme reading is not a reversal signal.`,
+        `Stochastic D1: ${number(s1.k,1)} · H4: ${number(s4.k,1)}. Экстремальное значение не является сигналом разворота.`
+      );
+    } else {
+      momentum = tr("No extreme reading","Экстремумов нет");
+      momentumTone = "neutral";
+      momentumNote = tr(
+        `Stochastic %K D1/H4: ${number(s1.k,1)} / ${number(s4.k,1)} · BB %B: ${number(d1.bollinger?.percent_b,2)} / ${number(h4.bollinger?.percent_b,2)}`,
+        `Stochastic %K D1/H4: ${number(s1.k,1)} / ${number(s4.k,1)} · BB %B: ${number(d1.bollinger?.percent_b,2)} / ${number(h4.bollinger?.percent_b,2)}`
+      );
+    }
+    set("ta-momentum-value", momentum);
+    set("ta-momentum-note", momentumNote);
+    tone("ta-momentum-value", momentumTone);
+
+    const aligned = t1 === t4 && t1 !== "neutral";
+    set("ta-alignment-value", aligned ? tr("Aligned","Согласованы") : tr("Mixed","Расходятся"));
+    tone("ta-alignment-value", aligned ? (t1 === "bearish" ? "bearish" : "bullish") : "warning");
+    set("ta-alignment-note", aligned
+      ? tr(`D1 and H4 both indicate a ${t1} trend structure.`, `D1 и H4 показывают ${t1 === "bearish" ? "медвежью" : "бычью"} структуру.`)
+      : tr("D1 and H4 do not provide the same confirmed trend classification.", "D1 и H4 не дают одинаковой подтверждённой классификации тренда."));
+
+    let interpretation;
+    if (aligned && t1 === "bearish" && h4Oversold) {
+      interpretation = tr(
+        "D1 and H4 retain a bearish trend structure. H4 Stochastic is oversold, indicating a locally stretched downside move. This is a caution about momentum extension, not confirmation of a reversal.",
+        "D1 и H4 сохраняют медвежью структуру. Stochastic на H4 находится в зоне перепроданности, что указывает на локально растянутое движение вниз. Это предупреждение о растянутости импульса, а не подтверждение разворота."
+      );
+    } else if (aligned && t1 === "bullish" && h4Overbought) {
+      interpretation = tr(
+        "D1 and H4 retain a bullish trend structure. H4 Stochastic is overbought, indicating a locally stretched upside move. This is a caution about momentum extension, not confirmation of a reversal.",
+        "D1 и H4 сохраняют бычью структуру. Stochastic на H4 находится в зоне перекупленности, что указывает на локально растянутое движение вверх. Это предупреждение о растянутости импульса, а не подтверждение разворота."
+      );
+    } else {
+      interpretation = tr(
+        `D1 trend: ${trText[t1][0]}; H4 trend: ${trText[t4][0]}. Volatility is displayed as measured values only because historical percentile baselines are not yet calculated.`,
+        `Тренд D1: ${trText[t1][1]}; тренд H4: ${trText[t4][1]}. Волатильность показана только фактическими значениями, поскольку исторические процентильные базовые уровни пока не рассчитываются.`
+      );
+    }
+    set("ta-interpretation", interpretation);
+  }
+
   async function loadTechnical() {
     try {
       const response = await fetch("./public_data/latest_technical_analysis.json?ts="+Date.now(), {cache:"no-store"});
@@ -926,6 +1072,7 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
       }
       renderTimeframe("D1", data.timeframes.D1);
       renderTimeframe("H4", data.timeframes.H4);
+      updateSummary(data.timeframes.D1, data.timeframes.H4);
 
       const generated = data.generated_at_utc || "—";
       set("technical-updated", tr("Updated: ","Обновлено: ")+generated+" · "+tr("Latest completed bars","Последние завершённые бары"));
@@ -947,7 +1094,11 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
     }
   }
 
-  window.addEventListener("terminal-language-change", loadTechnical);
+  window.addEventListener("terminal-language-change", () => {
+    const details = $("ta-details-summary");
+    if (details) details.textContent = tr("Show detailed indicator values · D1 and H4","Показать подробные значения индикаторов · D1 и H4");
+    loadTechnical();
+  });
   loadTechnical();
 })();
 </script>
