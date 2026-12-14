@@ -119,6 +119,7 @@ header{gap:12px}
   <nav>
     <a class="active" href="#overview">Overview</a>
     <a href="#macro">Macro Analysis</a>
+    <a href="#divergence">Macro-Market Divergence</a>
     <a href="#regime">Market Regime</a>
     <a href="#technical">Technical Analysis</a>
     <a href="#exposure">Exposure Management</a>
@@ -201,6 +202,32 @@ header{gap:12px}
     <div class="metric-row"><span>Data errors</span><span id="macro-data-errors">—</span></div>
     <p id="macro-method-note">Observation dates and source information will appear with each indicator.</p>
     <p><b>Timing limitation:</b> Availability dates are estimated conservative lags, not verified official release timestamps. Historical vintages are not verified; revised data must not be treated as point-in-time backtest inputs.</p>
+  </div>
+</section>
+
+
+<section id="divergence">
+  <div class="section-title">03 / MACRO-MARKET DIVERGENCE</div>
+  <div class="topline">
+    <div>
+      <h1 style="font-size:18px">Macro-market alignment</h1>
+      <div class="subtitle" id="divergence-updated">Loading current comparison…</div>
+    </div>
+    <div class="tag" id="divergence-status">LOADING</div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="card-label">MACRO EUR/USD BIAS</div><div class="pending" id="divergence-macro-bias">—</div><div class="note" id="divergence-score">Directional macro score</div></div>
+    <div class="card"><div class="card-label">MARKET D1 REGIME</div><div class="pending" id="divergence-market-regime">—</div><div class="note" id="divergence-market-date">Latest completed D1 observation</div></div>
+    <div class="card"><div class="card-label">RELATIONSHIP</div><div class="pending" id="divergence-relationship">—</div><div class="note" id="divergence-summary">—</div></div>
+  </div>
+  <div class="panel">
+    <h3>Relative macro factors · US minus Euro Area</h3>
+    <div id="divergence-factors"></div>
+  </div>
+  <div class="panel">
+    <h3>Interpretation and limitations</h3>
+    <p id="divergence-method">Equal-weight directional comparison of four macro factors. Higher US policy rates and industrial production are treated as USD-supportive; higher US inflation and unemployment as USD-negative.</p>
+    <p><b>Research limitation:</b> This is a current snapshot comparison only. Historical macro vintages and official release timestamps are not verified. No historical divergence duration or backtest is produced. This is not a trading signal.</p>
   </div>
 </section>
 
@@ -700,6 +727,42 @@ EUR/USD RESEARCH TERMINAL · Independent analytical framework · Initial version
   }
 
   loadMacro();
+})();
+</script>
+
+
+<script>
+(() => {
+  const fmt = v => Number.isFinite(Number(v)) ? `${Number(v)>0?'+':''}${Number(v).toFixed(2)} pp` : '—';
+  const labels = {policy_rate:'Policy rate',inflation_yoy:'Inflation YoY',unemployment:'Unemployment',industrial_production_yoy:'Industrial production YoY'};
+  const translate = (value) => {
+    if (document.documentElement.lang !== 'ru') return value;
+    const map = {"USD_SUPPORTIVE":"Поддержка USD","USD_NEGATIVE":"Негативно для USD","MIXED":"Смешанный фон","BULLISH_EURUSD":"Позитивный EUR/USD","BEARISH_EURUSD":"Негативный EUR/USD","NEUTRAL":"Нейтрально","UNAVAILABLE":"Нет данных","ALIGNED":"Согласованность","DIVERGENCE":"Расхождение","NO_DIRECTIONAL_COMPARISON":"Нет направленного сравнения","BULLISH_TREND":"Восходящий тренд","BEARISH_TREND":"Нисходящий тренд","RANGE_OR_UNCONFIRMED":"Диапазон / не подтверждён"};
+    return map[value] || value;
+  };
+  async function loadDivergence(){
+    try {
+      const res = await fetch('./public_data/latest_macro_divergence.json?ts='+Date.now(), {cache:'no-store'});
+      if (!res.ok) throw new Error('HTTP '+res.status);
+      const d = await res.json();
+      const ru = document.documentElement.lang === 'ru';
+      const macro = d.macro || {}, market = d.market || {}, assess = d.assessment || {};
+      document.getElementById('divergence-status').textContent = d.status || 'UNKNOWN';
+      document.getElementById('divergence-updated').textContent = (ru?'Обновлено: ':'Updated: ')+(d.generated_at_utc||'—')+' · '+(macro.available_factors||0)+'/4 '+(ru?'фактора':'factors');
+      document.getElementById('divergence-macro-bias').textContent = translate(macro.eurusd_bias || macro.usd_bias || 'UNAVAILABLE');
+      document.getElementById('divergence-score').textContent = (ru?'Оценка USD: ':'USD score: ')+(macro.usd_score ?? '—')+'/100';
+      document.getElementById('divergence-market-regime').textContent = translate(market.regime || 'UNAVAILABLE');
+      document.getElementById('divergence-market-date').textContent = (ru?'D1: ':'D1: ')+(market.timestamp||'—')+' · H4: '+translate(market.h4_confirmation||'—');
+      document.getElementById('divergence-relationship').textContent = translate(assess.relationship || 'UNAVAILABLE');
+      document.getElementById('divergence-summary').textContent = ru ? ({ALIGNED:'Макроэкономический уклон и D1 указывают в одну сторону.',DIVERGENCE:'Макроэкономический уклон и D1 указывают в противоположные стороны.',NO_DIRECTIONAL_COMPARISON:'Недостаточно направленного согласия для оценки.'}[assess.relationship] || assess.summary || '—') : (assess.summary || '—');
+      document.getElementById('divergence-factors').innerHTML = Object.entries(macro.factors||{}).map(([key,v])=>`<div class="metric-row"><span>${labels[key]||key}</span><span class="macro-value-wrap"><strong>${fmt(v.us_minus_ea)}</strong><small class="macro-meta">${translate(v.status||'UNAVAILABLE')}</small></span></div>`).join('');
+      document.getElementById('divergence-method').textContent = d.methodology?.score || '—';
+    } catch(e) {
+      document.getElementById('divergence-status').textContent='ERROR';
+      document.getElementById('divergence-updated').textContent='Macro-market data unavailable: '+e.message;
+    }
+  }
+  loadDivergence();
 })();
 </script>
 
