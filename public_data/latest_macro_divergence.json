@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-16T21:25:31.532757+00:00",
+  "generated_at_utc": "2026-12-17T06:40:26.014600+00:00",
   "version": "1.0",
   "status": "OK",
   "scope": "CURRENT_STATE_ONLY",
@@ -42,13 +42,13 @@
     "primary_timeframe": "D1",
     "regime": "BEARISH_TREND",
     "direction": "BEARISH_EURUSD",
-    "timestamp": "2026-12-15T00:00:00+00:00",
-    "close": 1.0743216276168823,
+    "timestamp": "2026-12-16T00:00:00+00:00",
+    "close": 1.0759629011154175,
     "momentum": "NEGATIVE",
-    "roc20": -2.318383048867778,
+    "roc20": -2.1218039204714434,
     "h4_confirmation": "BEARISH_TREND",
-    "h4_timestamp": "2026-12-16T20:00:00+00:00",
-    "source_timestamp": "2026-12-16T21:22:10.392675+00:00"
+    "h4_timestamp": "2026-12-17T04:00:00+00:00",
+    "source_timestamp": "2026-12-17T06:31:44.863196+00:00"
   },
   "assessment": {
     "relationship": "ALIGNED",
