@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-18T05:51:16.145303+00:00",
+  "generated_at_utc": "2026-12-18T17:51:37.079749+00:00",
   "methodology_version": "2.1-cross-asset",
   "note": "Research prototype. D1 is primary; H4 is secondary confirmation. Labels are descriptive, not trading signals.",
   "methodology": {
@@ -13,8 +13,8 @@
     "EURUSD": {
       "ticker": "EURUSD=X",
       "daily_rows": 1299,
-      "hourly_rows": 17183,
-      "h4_rows": 4181,
+      "hourly_rows": 17258,
+      "h4_rows": 4199,
       "d1_latest": {
         "timestamp": "2026-12-17T00:00:00+00:00",
         "close": 1.0671675205230713,
@@ -30,15 +30,15 @@
         "pending_regime": ""
       },
       "h4_latest": {
-        "timestamp": "2026-12-18T04:00:00+00:00",
-        "close": 1.073306918144226,
+        "timestamp": "2026-12-18T16:00:00+00:00",
+        "close": 1.0680338144302368,
         "trend": "BEARISH_TREND",
         "base_candidate": "BEARISH_TREND",
         "volatility": "NORMAL",
         "momentum": "NEGATIVE",
-        "adx14": 25.512124414673202,
-        "atr_pct": 0.22392681506198392,
-        "roc20": -0.11805826655808538,
+        "adx14": 22.394910839897708,
+        "atr_pct": 0.23737978542438726,
+        "roc20": -0.5233249504521753,
         "transition_state": "ESTABLISHED",
         "established_regime": "BEARISH_TREND",
         "pending_regime": ""
@@ -698,54 +698,6 @@
         }
       ],
       "h4_transition_events": [
-        {
-          "event": "REGIME_CONFIRMED",
-          "timestamp": "2025-01-28T20:00:00+00:00",
-          "disruption_start": "2025-01-28T16:00:00+00:00",
-          "previous": "RANGE_OR_UNCONFIRMED",
-          "new": "BULLISH_TREND",
-          "confirmation_bars": 2,
-          "note": "Confirmed RANGE_OR_UNCONFIRMED -> BULLISH_TREND after two consecutive candidate bars"
-        },
-        {
-          "event": "DISRUPTION_STARTED",
-          "timestamp": "2025-01-29T08:00:00+00:00",
-          "established": "BULLISH_TREND",
-          "candidate": "RANGE_OR_UNCONFIRMED",
-          "note": "First completed bar outside established regime"
-        },
-        {
-          "event": "DISRUPTION_STARTED",
-          "timestamp": "2025-01-29T16:00:00+00:00",
-          "established": "BULLISH_TREND",
-          "candidate": "RANGE_OR_UNCONFIRMED",
-          "note": "First completed bar outside established regime"
-        },
-        {
-          "event": "REGIME_CONFIRMED",
-          "timestamp": "2025-01-29T20:00:00+00:00",
-          "disruption_start": "2025-01-29T16:00:00+00:00",
-          "previous": "BULLISH_TREND",
-          "new": "RANGE_OR_UNCONFIRMED",
-          "confirmation_bars": 2,
-          "note": "Confirmed BULLISH_TREND -> RANGE_OR_UNCONFIRMED after two consecutive candidate bars"
-        },
-        {
-          "event": "DISRUPTION_STARTED",
-          "timestamp": "2025-02-14T12:00:00+00:00",
-          "established": "RANGE_OR_UNCONFIRMED",
-          "candidate": "BULLISH_TREND",
-          "note": "First completed bar outside established regime"
-        },
-        {
-          "event": "REGIME_CONFIRMED",
-          "timestamp": "2025-02-14T16:00:00+00:00",
-          "disruption_start": "2025-02-14T12:00:00+00:00",
-          "previous": "RANGE_OR_UNCONFIRMED",
-          "new": "BULLISH_TREND",
-          "confirmation_bars": 2,
-          "note": "Confirmed RANGE_OR_UNCONFIRMED -> BULLISH_TREND after two consecutive candidate bars"
-        },
         {
           "event": "DISRUPTION_STARTED",
           "timestamp": "2025-02-18T12:00:00+00:00",
@@ -1955,15 +1907,47 @@
         },
         {
           "event": "DISRUPTION_STARTED",
-          "timestamp": "2026-08-05T08:00:00+00:00",
+          "timestamp": "2026-08-04T00:00:00+00:00",
           "established": "RANGE_OR_UNCONFIRMED",
           "candidate": "BULLISH_TREND",
           "note": "First completed bar outside established regime"
         },
         {
           "event": "REGIME_CONFIRMED",
+          "timestamp": "2026-08-04T04:00:00+00:00",
+          "disruption_start": "2026-08-04T00:00:00+00:00",
+          "previous": "RANGE_OR_UNCONFIRMED",
+          "new": "BULLISH_TREND",
+          "confirmation_bars": 2,
+          "note": "Confirmed RANGE_OR_UNCONFIRMED -> BULLISH_TREND after two consecutive candidate bars"
+        },
+        {
+          "event": "DISRUPTION_STARTED",
+          "timestamp": "2026-08-04T12:00:00+00:00",
+          "established": "BULLISH_TREND",
+          "candidate": "RANGE_OR_UNCONFIRMED",
+          "note": "First completed bar outside established regime"
+        },
+        {
+          "event": "REGIME_CONFIRMED",
+          "timestamp": "2026-08-04T16:00:00+00:00",
+          "disruption_start": "2026-08-04T12:00:00+00:00",
+          "previous": "BULLISH_TREND",
+          "new": "RANGE_OR_UNCONFIRMED",
+          "confirmation_bars": 2,
+          "note": "Confirmed BULLISH_TREND -> RANGE_OR_UNCONFIRMED after two consecutive candidate bars"
+        },
+        {
+          "event": "DISRUPTION_STARTED",
           "timestamp": "2026-08-05T12:00:00+00:00",
-          "disruption_start": "2026-08-05T08:00:00+00:00",
+          "established": "RANGE_OR_UNCONFIRMED",
+          "candidate": "BULLISH_TREND",
+          "note": "First completed bar outside established regime"
+        },
+        {
+          "event": "REGIME_CONFIRMED",
+          "timestamp": "2026-08-05T16:00:00+00:00",
+          "disruption_start": "2026-08-05T12:00:00+00:00",
           "previous": "RANGE_OR_UNCONFIRMED",
           "new": "BULLISH_TREND",
           "confirmation_bars": 2,
@@ -2264,6 +2248,19 @@
           "new": "BEARISH_TREND",
           "confirmation_bars": 2,
           "note": "Confirmed RANGE_OR_UNCONFIRMED -> BEARISH_TREND after two consecutive candidate bars"
+        },
+        {
+          "event": "DISRUPTION_STARTED",
+          "timestamp": "2026-12-18T08:00:00+00:00",
+          "established": "BEARISH_TREND",
+          "candidate": "RANGE_OR_UNCONFIRMED",
+          "note": "First completed bar outside established regime"
+        },
+        {
+          "event": "DISRUPTION_CANCELLED",
+          "timestamp": "2026-12-18T12:00:00+00:00",
+          "established": "BEARISH_TREND",
+          "note": "Returned to established regime before confirmation"
         }
       ],
       "d1_history": {
@@ -16831,8 +16828,8 @@
     "SP500": {
       "ticker": "^GSPC",
       "daily_rows": 1254,
-      "hourly_rows": 5055,
-      "h4_rows": 718,
+      "hourly_rows": 5069,
+      "h4_rows": 720,
       "d1_latest": {
         "timestamp": "2026-12-17T00:00:00+00:00",
         "close": 7196.60009765625,
@@ -16854,8 +16851,8 @@
         "base_candidate": "RANGE_OR_UNCONFIRMED",
         "volatility": "INSUFFICIENT_DATA",
         "momentum": "NEGATIVE",
-        "adx14": 29.03288203390061,
-        "atr_pct": 1.5640818546460438,
+        "adx14": 29.03499650608488,
+        "atr_pct": 1.5640623981548116,
         "roc20": -1.704535713168298,
         "transition_state": "ESTABLISHED",
         "established_regime": "RANGE_OR_UNCONFIRMED",
@@ -32318,7 +32315,7 @@
     }
   },
   "cross_asset": {
-    "generated_at_utc": "2026-12-18T05:51:19.022495+00:00",
+    "generated_at_utc": "2026-12-18T17:51:39.553696+00:00",
     "methodology": {
       "frequency": "D1",
       "returns": "Close-to-close percentage returns",
