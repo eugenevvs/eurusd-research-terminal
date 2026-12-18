@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-18T05:56:35.436595+00:00",
+  "generated_at_utc": "2026-12-18T17:54:11.292945+00:00",
   "version": "1.0",
   "status": "OK",
   "scope": "CURRENT_STATE_ONLY",
@@ -47,8 +47,8 @@
     "momentum": "NEGATIVE",
     "roc20": -2.737291109616591,
     "h4_confirmation": "BEARISH_TREND",
-    "h4_timestamp": "2026-12-18T04:00:00+00:00",
-    "source_timestamp": "2026-12-18T05:51:16.145303+00:00"
+    "h4_timestamp": "2026-12-18T16:00:00+00:00",
+    "source_timestamp": "2026-12-18T17:51:37.079749+00:00"
   },
   "assessment": {
     "relationship": "ALIGNED",
