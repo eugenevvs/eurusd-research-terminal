@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T21:16:32.415877+00:00",
+  "generated_at_utc": "2026-12-22T06:59:29.813523+00:00",
   "methodology_version": "2.1-cross-asset",
   "note": "Research prototype. D1 is primary; H4 is secondary confirmation. Labels are descriptive, not trading signals.",
   "methodology": {
@@ -13,53 +13,37 @@
     "EURUSD": {
       "ticker": "EURUSD=X",
       "daily_rows": 1299,
-      "hourly_rows": 17261,
-      "h4_rows": 4199,
+      "hourly_rows": 17246,
+      "h4_rows": 4195,
       "d1_latest": {
-        "timestamp": "2026-12-18T00:00:00+00:00",
-        "close": 1.0730650424957275,
+        "timestamp": "2026-12-21T00:00:00+00:00",
+        "close": 1.068056583404541,
         "trend": "BEARISH_TREND",
         "base_candidate": "BEARISH_TREND",
         "volatility": "NORMAL",
         "momentum": "NEGATIVE",
-        "adx14": 51.75086971098494,
-        "atr_pct": 0.6897610965141147,
-        "roc20": -2.1793898351794905,
+        "adx14": 52.13446896120989,
+        "atr_pct": 0.6832414068241169,
+        "roc20": -2.651977463129851,
         "transition_state": "ESTABLISHED",
         "established_regime": "BEARISH_TREND",
         "pending_regime": ""
       },
       "h4_latest": {
-        "timestamp": "2026-12-21T20:00:00+00:00",
-        "close": 1.0705492496490479,
-        "trend": "TRANSITION",
+        "timestamp": "2026-12-22T04:00:00+00:00",
+        "close": 1.0690613985061646,
+        "trend": "RANGE_OR_UNCONFIRMED",
         "base_candidate": "RANGE_OR_UNCONFIRMED",
         "volatility": "NORMAL",
-        "momentum": "NEGATIVE",
-        "adx14": 19.49140667847038,
-        "atr_pct": 0.22060008905868245,
-        "roc20": -0.3425703406660596,
-        "transition_state": "DISRUPTION_PENDING",
-        "established_regime": "BEARISH_TREND",
-        "pending_regime": "RANGE_OR_UNCONFIRMED"
+        "momentum": "POSITIVE",
+        "adx14": 18.047669482290406,
+        "atr_pct": 0.21419504933027073,
+        "roc20": 0.04277059288586571,
+        "transition_state": "ESTABLISHED",
+        "established_regime": "RANGE_OR_UNCONFIRMED",
+        "pending_regime": ""
       },
       "d1_transition_events": [
-        {
-          "event": "DISRUPTION_STARTED",
-          "timestamp": "2022-09-27T00:00:00+00:00",
-          "established": "RANGE_OR_UNCONFIRMED",
-          "candidate": "BEARISH_TREND",
-          "note": "First completed bar outside established regime"
-        },
-        {
-          "event": "REGIME_CONFIRMED",
-          "timestamp": "2022-09-28T00:00:00+00:00",
-          "disruption_start": "2022-09-27T00:00:00+00:00",
-          "previous": "RANGE_OR_UNCONFIRMED",
-          "new": "BEARISH_TREND",
-          "confirmation_bars": 2,
-          "note": "Confirmed RANGE_OR_UNCONFIRMED -> BEARISH_TREND after two consecutive candidate bars"
-        },
         {
           "event": "DISRUPTION_STARTED",
           "timestamp": "2022-10-04T00:00:00+00:00",
@@ -698,15 +682,6 @@
         }
       ],
       "h4_transition_events": [
-        {
-          "event": "REGIME_CONFIRMED",
-          "timestamp": "2025-02-18T16:00:00+00:00",
-          "disruption_start": "2025-02-18T12:00:00+00:00",
-          "previous": "BULLISH_TREND",
-          "new": "RANGE_OR_UNCONFIRMED",
-          "confirmation_bars": 2,
-          "note": "Confirmed BULLISH_TREND -> RANGE_OR_UNCONFIRMED after two consecutive candidate bars"
-        },
         {
           "event": "DISRUPTION_STARTED",
           "timestamp": "2025-03-05T00:00:00+00:00",
@@ -2261,6 +2236,15 @@
           "established": "BEARISH_TREND",
           "candidate": "RANGE_OR_UNCONFIRMED",
           "note": "First completed bar outside established regime"
+        },
+        {
+          "event": "REGIME_CONFIRMED",
+          "timestamp": "2026-12-22T00:00:00+00:00",
+          "disruption_start": "2026-12-21T20:00:00+00:00",
+          "previous": "BEARISH_TREND",
+          "new": "RANGE_OR_UNCONFIRMED",
+          "confirmation_bars": 2,
+          "note": "Confirmed BEARISH_TREND -> RANGE_OR_UNCONFIRMED after two consecutive candidate bars"
         }
       ],
       "d1_history": {
@@ -2422,42 +2406,6 @@
           "pandas_version": "1.4.0"
         },
         "data": [
-          {
-            "Date": "2025-06-05T00:00:00.000Z",
-            "open": 1.1422044039,
-            "high": 1.1494252682,
-            "low": 1.1406149864,
-            "close": 1.1422044039,
-            "volume": 0,
-            "sma20": 1.1287766278,
-            "sma50": 1.1211028147,
-            "sma200": 1.0813404155,
-            "atr14": 0.0110943088,
-            "atr_pct": 0.9713067777,
-            "rsi14": 58.2401064678,
-            "bb_width": 0.0336204418,
-            "roc20": 1.0245528072,
-            "sma50_slope20": 1.9524008062,
-            "plus_di": 21.6714824604,
-            "minus_di": 14.9921357849,
-            "adx14": 16.1270330701,
-            "atr_pct_rank_2y": 0.9047619048,
-            "bb_width_rank_2y": 0.7658730159,
-            "base_candidate": "RANGE_OR_UNCONFIRMED",
-            "volatility_regime": "NORMAL",
-            "momentum_state": "POSITIVE",
-            "timeframe": "D1",
-            "trend_regime": "RANGE_OR_UNCONFIRMED",
-            "established_regime": "RANGE_OR_UNCONFIRMED",
-            "pending_regime": "",
-            "transition_state": "ESTABLISHED",
-            "regime_disruption": false,
-            "regime_change": false,
-            "disruption_start": "",
-            "confirmation_timestamp": "",
-            "transition_from": "",
-            "transition_note": ""
-          },
           {
             "Date": "2025-06-06T00:00:00.000Z",
             "open": 1.1453834772,
@@ -16821,25 +16769,61 @@
             "confirmation_timestamp": "",
             "transition_from": "",
             "transition_note": ""
+          },
+          {
+            "Date": "2026-12-21T00:00:00.000Z",
+            "open": 1.0678398609,
+            "high": 1.0720411539,
+            "low": 1.0671219826,
+            "close": 1.0680565834,
+            "volume": 0,
+            "sma20": 1.0836411238,
+            "sma50": 1.1022351265,
+            "sma200": 1.1416242063,
+            "atr14": 0.0072974048,
+            "atr_pct": 0.6832414068,
+            "rsi14": 30.9012358834,
+            "bb_width": 0.0330886367,
+            "roc20": -2.6519774631,
+            "sma50_slope20": -1.863578512,
+            "plus_di": 6.7619412892,
+            "minus_di": 24.7778901762,
+            "adx14": 52.1344689612,
+            "atr_pct_rank_2y": 0.501984127,
+            "bb_width_rank_2y": 0.7658730159,
+            "base_candidate": "BEARISH_TREND",
+            "volatility_regime": "NORMAL",
+            "momentum_state": "NEGATIVE",
+            "timeframe": "D1",
+            "trend_regime": "BEARISH_TREND",
+            "established_regime": "BEARISH_TREND",
+            "pending_regime": "",
+            "transition_state": "ESTABLISHED",
+            "regime_disruption": false,
+            "regime_change": false,
+            "disruption_start": "",
+            "confirmation_timestamp": "",
+            "transition_from": "",
+            "transition_note": ""
           }
         ]
       }
     },
     "SP500": {
       "ticker": "^GSPC",
-      "daily_rows": 1253,
-      "hourly_rows": 5072,
+      "daily_rows": 1254,
+      "hourly_rows": 5073,
       "h4_rows": 721,
       "d1_latest": {
-        "timestamp": "2026-12-18T00:00:00+00:00",
-        "close": 7301.330078125,
+        "timestamp": "2026-12-21T00:00:00+00:00",
+        "close": 7349.16015625,
         "trend": "RANGE_OR_UNCONFIRMED",
         "base_candidate": "RANGE_OR_UNCONFIRMED",
         "volatility": "HIGH_EXPANSION",
         "momentum": "POSITIVE",
-        "adx14": 33.1019722562995,
-        "atr_pct": 1.8544482758627918,
-        "roc20": 1.7489265859649938,
+        "adx14": 31.0414811345369,
+        "atr_pct": 1.774286227145508,
+        "roc20": 6.349424719160512,
         "transition_state": "ESTABLISHED",
         "established_regime": "RANGE_OR_UNCONFIRMED",
         "pending_regime": ""
@@ -17910,42 +17894,6 @@
           "pandas_version": "1.4.0"
         },
         "data": [
-          {
-            "Date": "2025-05-19T00:00:00.000Z",
-            "open": 5902.8798828125,
-            "high": 5968.6098632812,
-            "low": 5895.6899414062,
-            "close": 5963.6000976562,
-            "volume": 4144010000,
-            "sma20": 5664.8849853516,
-            "sma50": 5562.1860058594,
-            "sma200": 5762.0530957031,
-            "atr14": 102.4106871119,
-            "atr_pct": 1.7172628183,
-            "rsi14": 69.9652643985,
-            "bb_width": 0.1318327627,
-            "roc20": 15.6139713824,
-            "sma50_slope20": -2.1941849148,
-            "plus_di": 31.5514636923,
-            "minus_di": 17.9601260619,
-            "adx14": 20.4665936525,
-            "atr_pct_rank_2y": 0.9146825397,
-            "bb_width_rank_2y": 0.9503968254,
-            "base_candidate": "RANGE_OR_UNCONFIRMED",
-            "volatility_regime": "HIGH_EXPANSION",
-            "momentum_state": "POSITIVE",
-            "timeframe": "D1",
-            "trend_regime": "RANGE_OR_UNCONFIRMED",
-            "established_regime": "RANGE_OR_UNCONFIRMED",
-            "pending_regime": "",
-            "transition_state": "ESTABLISHED",
-            "regime_disruption": false,
-            "regime_change": false,
-            "disruption_start": "",
-            "confirmation_timestamp": "",
-            "transition_from": "",
-            "transition_note": ""
-          },
           {
             "Date": "2025-05-20T00:00:00.000Z",
             "open": 5944.66015625,
@@ -32309,13 +32257,49 @@
             "confirmation_timestamp": "",
             "transition_from": "",
             "transition_note": ""
+          },
+          {
+            "Date": "2026-12-21T00:00:00.000Z",
+            "open": 7345.25,
+            "high": 7366.669921875,
+            "low": 7316.6201171875,
+            "close": 7349.16015625,
+            "volume": 5255780000,
+            "sma20": 7216.0704833984,
+            "sma50": 7429.7749902344,
+            "sma200": 7382.4602148437,
+            "atr14": 130.3951364632,
+            "atr_pct": 1.7742862271,
+            "rsi14": 53.8525146656,
+            "bb_width": 0.0816137284,
+            "roc20": 6.3494247192,
+            "sma50_slope20": -2.5636044954,
+            "plus_di": 27.0461950048,
+            "minus_di": 29.4501698787,
+            "adx14": 31.0414811345,
+            "atr_pct_rank_2y": 0.8968253968,
+            "bb_width_rank_2y": 0.8174603175,
+            "base_candidate": "RANGE_OR_UNCONFIRMED",
+            "volatility_regime": "HIGH_EXPANSION",
+            "momentum_state": "POSITIVE",
+            "timeframe": "D1",
+            "trend_regime": "RANGE_OR_UNCONFIRMED",
+            "established_regime": "RANGE_OR_UNCONFIRMED",
+            "pending_regime": "",
+            "transition_state": "ESTABLISHED",
+            "regime_disruption": false,
+            "regime_change": false,
+            "disruption_start": "",
+            "confirmation_timestamp": "",
+            "transition_from": "",
+            "transition_note": ""
           }
         ]
       }
     }
   },
   "cross_asset": {
-    "generated_at_utc": "2026-12-21T21:16:36.584567+00:00",
+    "generated_at_utc": "2026-12-22T06:59:32.508945+00:00",
     "methodology": {
       "frequency": "D1",
       "returns": "Close-to-close percentage returns",
@@ -32333,12 +32317,12 @@
         "ticker": "DX-Y.NYB",
         "role": "USD strength proxy",
         "latest": {
-          "timestamp": "2026-12-18T00:00:00+00:00",
-          "close": 106.29,
-          "return_1d_pct": 0.22631,
-          "return_20d_pct": 2.30029,
-          "return_60d_pct": 4.93632,
-          "volatility_20d": 0.39412,
+          "timestamp": "2026-12-21T00:00:00+00:00",
+          "close": 106.16,
+          "return_1d_pct": -0.1223,
+          "return_20d_pct": 2.26376,
+          "return_60d_pct": 5.14014,
+          "volatility_20d": 0.39516,
           "direction_20d": "POSITIVE",
           "trend_context": "BULLISH"
         }
@@ -32347,12 +32331,12 @@
         "ticker": "^GSPC",
         "role": "US equity risk appetite",
         "latest": {
-          "timestamp": "2026-12-18T00:00:00+00:00",
-          "close": 7301.33008,
-          "return_1d_pct": 1.45527,
-          "return_20d_pct": 1.74893,
-          "return_60d_pct": -5.22836,
-          "volatility_20d": 1.89845,
+          "timestamp": "2026-12-21T00:00:00+00:00",
+          "close": 7349.16016,
+          "return_1d_pct": 0.65509,
+          "return_20d_pct": 6.34942,
+          "return_60d_pct": -5.09143,
+          "volatility_20d": 1.67603,
           "direction_20d": "POSITIVE",
           "trend_context": "MIXED"
         }
@@ -32361,12 +32345,12 @@
         "ticker": "^VIX",
         "role": "US equity implied volatility / stress",
         "latest": {
-          "timestamp": "2026-12-18T00:00:00+00:00",
-          "close": 17.39,
-          "return_1d_pct": -14.67125,
-          "return_20d_pct": -51.54639,
-          "return_60d_pct": 16.94687,
-          "volatility_20d": 11.91387,
+          "timestamp": "2026-12-21T00:00:00+00:00",
+          "close": 17.0,
+          "return_1d_pct": -2.24266,
+          "return_20d_pct": -36.13824,
+          "return_60d_pct": 5.78718,
+          "volatility_20d": 10.62026,
           "direction_20d": "NEGATIVE",
           "trend_context": "MIXED"
         }
@@ -32375,12 +32359,12 @@
         "ticker": "^GDAXI",
         "role": "European equity confirmation",
         "latest": {
-          "timestamp": "2026-12-18T00:00:00+00:00",
-          "close": 25464.88086,
-          "return_1d_pct": 1.14942,
-          "return_20d_pct": 2.66947,
-          "return_60d_pct": 0.22134,
-          "volatility_20d": 1.12798,
+          "timestamp": "2026-12-21T00:00:00+00:00",
+          "close": 25786.9707,
+          "return_1d_pct": 1.26484,
+          "return_20d_pct": 1.77486,
+          "return_60d_pct": 1.62585,
+          "volatility_20d": 1.0597,
           "direction_20d": "POSITIVE",
           "trend_context": "MIXED"
         }
@@ -32389,23 +32373,23 @@
     "eurusd_correlations": {
       "DXY": {
         "observations": 1254,
-        "correlation_20d": 0.4522,
-        "correlation_60d": 0.3319
+        "correlation_20d": 0.4749,
+        "correlation_60d": 0.3443
       },
       "SP500": {
-        "observations": 1251,
-        "correlation_20d": -0.1165,
-        "correlation_60d": -0.2097
+        "observations": 1252,
+        "correlation_20d": -0.1122,
+        "correlation_60d": -0.2174
       },
       "VIX": {
         "observations": 1255,
-        "correlation_20d": 0.2174,
-        "correlation_60d": 0.2341
+        "correlation_20d": 0.2762,
+        "correlation_60d": 0.2337
       },
       "DAX": {
         "observations": 1273,
-        "correlation_20d": 0.0563,
-        "correlation_60d": -0.056
+        "correlation_20d": -0.0158,
+        "correlation_60d": -0.0736
       }
     },
     "data_errors": {}
