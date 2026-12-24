@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T06:39:29.009344+00:00",
+  "generated_at_utc": "2026-12-24T19:12:57.028908+00:00",
   "methodology_version": "2.1-cross-asset",
   "note": "Research prototype. D1 is primary; H4 is secondary confirmation. Labels are descriptive, not trading signals.",
   "methodology": {
@@ -13,8 +13,8 @@
     "EURUSD": {
       "ticker": "EURUSD=X",
       "daily_rows": 1299,
-      "hourly_rows": 17246,
-      "h4_rows": 4195,
+      "hourly_rows": 17259,
+      "h4_rows": 4198,
       "d1_latest": {
         "timestamp": "2026-12-23T00:00:00+00:00",
         "close": 1.070297122001648,
@@ -30,15 +30,15 @@
         "pending_regime": ""
       },
       "h4_latest": {
-        "timestamp": "2026-12-24T04:00:00+00:00",
-        "close": 1.0689470767974854,
+        "timestamp": "2026-12-24T16:00:00+00:00",
+        "close": 1.0705492496490479,
         "trend": "RANGE_OR_UNCONFIRMED",
         "base_candidate": "RANGE_OR_UNCONFIRMED",
         "volatility": "NORMAL",
         "momentum": "POSITIVE",
-        "adx14": 12.030061946256208,
-        "atr_pct": 0.17868938430706416,
-        "roc20": 0.08550875027639737,
+        "adx14": 11.19558829042646,
+        "atr_pct": 0.17636620451722895,
+        "roc20": 0.2676508070277084,
         "transition_state": "ESTABLISHED",
         "established_regime": "RANGE_OR_UNCONFIRMED",
         "pending_regime": ""
@@ -16812,8 +16812,8 @@
     "SP500": {
       "ticker": "^GSPC",
       "daily_rows": 1254,
-      "hourly_rows": 5073,
-      "h4_rows": 721,
+      "hourly_rows": 5070,
+      "h4_rows": 720,
       "d1_latest": {
         "timestamp": "2026-12-23T00:00:00+00:00",
         "close": 7378.43994140625,
@@ -32283,7 +32283,7 @@
     }
   },
   "cross_asset": {
-    "generated_at_utc": "2026-12-24T06:39:31.457811+00:00",
+    "generated_at_utc": "2026-12-24T19:13:00.818611+00:00",
     "methodology": {
       "frequency": "D1",
       "returns": "Close-to-close percentage returns",
@@ -32366,7 +32366,7 @@
         "correlation_60d": -0.2143
       },
       "VIX": {
-        "observations": 1256,
+        "observations": 1255,
         "correlation_20d": 0.2416,
         "correlation_60d": 0.2311
       },
