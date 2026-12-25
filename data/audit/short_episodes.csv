@@ -1,4 +1,5 @@
 source_file,layer,regime,start,end,bars,duration_days
+eurusd_d1.csv,raw_label,BEARISH_TREND,2022-09-30 00:00:00+00:00,2022-10-03 00:00:00+00:00,2,3.0
 eurusd_d1.csv,raw_label,TRANSITION,2022-10-04 00:00:00+00:00,2022-10-04 00:00:00+00:00,1,0.0
 eurusd_d1.csv,raw_label,TRANSITION,2022-12-30 00:00:00+00:00,2022-12-30 00:00:00+00:00,1,0.0
 eurusd_d1.csv,raw_label,TRANSITION,2023-01-06 00:00:00+00:00,2023-01-06 00:00:00+00:00,1,0.0
