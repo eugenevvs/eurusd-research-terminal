@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T07:01:35.660920+00:00",
+  "generated_at_utc": "2026-12-25T19:03:21.753201+00:00",
   "version": "1.0",
   "status": "OK",
   "scope": "CURRENT_STATE_ONLY",
@@ -47,8 +47,8 @@
     "momentum": "NEGATIVE",
     "roc20": -2.6932072093570625,
     "h4_confirmation": "RANGE_OR_UNCONFIRMED",
-    "h4_timestamp": "2026-12-25T04:00:00+00:00",
-    "source_timestamp": "2026-12-25T06:54:25.238999+00:00"
+    "h4_timestamp": "2026-12-25T08:00:00+00:00",
+    "source_timestamp": "2026-12-25T18:57:47.986818+00:00"
   },
   "assessment": {
     "relationship": "ALIGNED",
