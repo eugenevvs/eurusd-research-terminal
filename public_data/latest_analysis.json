@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T07:19:37.240369+00:00",
+  "generated_at_utc": "2026-12-28T22:56:05.189133+00:00",
   "methodology_version": "2.1-cross-asset",
   "note": "Research prototype. D1 is primary; H4 is secondary confirmation. Labels are descriptive, not trading signals.",
   "methodology": {
@@ -13,8 +13,8 @@
     "EURUSD": {
       "ticker": "EURUSD=X",
       "daily_rows": 1298,
-      "hourly_rows": 17232,
-      "h4_rows": 4191,
+      "hourly_rows": 17247,
+      "h4_rows": 4195,
       "d1_latest": {
         "timestamp": "2026-12-24T00:00:00+00:00",
         "close": 1.067463755607605,
@@ -30,15 +30,15 @@
         "pending_regime": ""
       },
       "h4_latest": {
-        "timestamp": "2026-12-28T04:00:00+00:00",
-        "close": 1.0684902667999268,
+        "timestamp": "2026-12-28T20:00:00+00:00",
+        "close": 1.0673497915267944,
         "trend": "RANGE_OR_UNCONFIRMED",
         "base_candidate": "RANGE_OR_UNCONFIRMED",
         "volatility": "LOW_CONTRACTION",
         "momentum": "NEGATIVE",
-        "adx14": 10.699288159250196,
-        "atr_pct": 0.17408484212359263,
-        "roc20": -0.21369707518340553,
+        "adx14": 12.608229763107982,
+        "atr_pct": 0.1716318835058073,
+        "roc20": -0.28818004119626206,
         "transition_state": "ESTABLISHED",
         "established_regime": "RANGE_OR_UNCONFIRMED",
         "pending_regime": ""
@@ -16811,7 +16811,7 @@
     },
     "SP500": {
       "ticker": "^GSPC",
-      "daily_rows": 1255,
+      "daily_rows": 1253,
       "hourly_rows": 5069,
       "h4_rows": 720,
       "d1_latest": {
@@ -16829,15 +16829,15 @@
         "pending_regime": ""
       },
       "h4_latest": {
-        "timestamp": "2026-12-23T20:00:00+00:00",
-        "close": 7362.9599609375,
+        "timestamp": "2026-12-28T20:00:00+00:00",
+        "close": 7417.669921875,
         "trend": "RANGE_OR_UNCONFIRMED",
         "base_candidate": "RANGE_OR_UNCONFIRMED",
         "volatility": "INSUFFICIENT_DATA",
         "momentum": "POSITIVE",
-        "adx14": 23.200617050793582,
-        "atr_pct": 1.387289832028667,
-        "roc20": 1.383828627497552,
+        "adx14": 21.694747280982277,
+        "atr_pct": 1.3360785719687118,
+        "roc20": 3.3716422170953164,
         "transition_state": "ESTABLISHED",
         "established_regime": "RANGE_OR_UNCONFIRMED",
         "pending_regime": ""
@@ -32283,7 +32283,7 @@
     }
   },
   "cross_asset": {
-    "generated_at_utc": "2026-12-28T07:19:40.263894+00:00",
+    "generated_at_utc": "2026-12-28T22:56:07.735551+00:00",
     "methodology": {
       "frequency": "D1",
       "returns": "Close-to-close percentage returns",
@@ -32361,7 +32361,7 @@
         "correlation_60d": 0.3388
       },
       "SP500": {
-        "observations": 1252,
+        "observations": 1251,
         "correlation_20d": -0.2403,
         "correlation_60d": -0.2192
       },
