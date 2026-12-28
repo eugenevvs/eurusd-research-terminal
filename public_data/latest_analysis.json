@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-25T18:57:47.986818+00:00",
+  "generated_at_utc": "2026-12-28T07:19:37.240369+00:00",
   "methodology_version": "2.1-cross-asset",
   "note": "Research prototype. D1 is primary; H4 is secondary confirmation. Labels are descriptive, not trading signals.",
   "methodology": {
@@ -12,9 +12,9 @@
   "instruments": {
     "EURUSD": {
       "ticker": "EURUSD=X",
-      "daily_rows": 1299,
-      "hourly_rows": 17248,
-      "h4_rows": 4196,
+      "daily_rows": 1298,
+      "hourly_rows": 17232,
+      "h4_rows": 4191,
       "d1_latest": {
         "timestamp": "2026-12-24T00:00:00+00:00",
         "close": 1.067463755607605,
@@ -30,15 +30,15 @@
         "pending_regime": ""
       },
       "h4_latest": {
-        "timestamp": "2026-12-25T08:00:00+00:00",
-        "close": 1.0715816020965576,
+        "timestamp": "2026-12-28T04:00:00+00:00",
+        "close": 1.0684902667999268,
         "trend": "RANGE_OR_UNCONFIRMED",
         "base_candidate": "RANGE_OR_UNCONFIRMED",
         "volatility": "LOW_CONTRACTION",
-        "momentum": "POSITIVE",
-        "adx14": 10.741863211528187,
-        "atr_pct": 0.16392431578351102,
-        "roc20": 0.09643203690519186,
+        "momentum": "NEGATIVE",
+        "adx14": 10.699288159250196,
+        "atr_pct": 0.17408484212359263,
+        "roc20": -0.21369707518340553,
         "transition_state": "ESTABLISHED",
         "established_regime": "RANGE_OR_UNCONFIRMED",
         "pending_regime": ""
@@ -32283,7 +32283,7 @@
     }
   },
   "cross_asset": {
-    "generated_at_utc": "2026-12-25T18:57:51.623626+00:00",
+    "generated_at_utc": "2026-12-28T07:19:40.263894+00:00",
     "methodology": {
       "frequency": "D1",
       "returns": "Close-to-close percentage returns",
@@ -32356,22 +32356,22 @@
     },
     "eurusd_correlations": {
       "DXY": {
-        "observations": 1255,
+        "observations": 1254,
         "correlation_20d": 0.4845,
         "correlation_60d": 0.3388
       },
       "SP500": {
-        "observations": 1253,
+        "observations": 1252,
         "correlation_20d": -0.2403,
         "correlation_60d": -0.2192
       },
       "VIX": {
-        "observations": 1256,
+        "observations": 1255,
         "correlation_20d": 0.2539,
         "correlation_60d": 0.2337
       },
       "DAX": {
-        "observations": 1273,
+        "observations": 1272,
         "correlation_20d": 0.0456,
         "correlation_60d": -0.0674
       }
