@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-30T07:10:42.845696+00:00",
+  "generated_at_utc": "2026-12-30T23:35:49.282538+00:00",
   "methodology_version": "2.1-cross-asset",
   "note": "Research prototype. D1 is primary; H4 is secondary confirmation. Labels are descriptive, not trading signals.",
   "methodology": {
@@ -13,8 +13,8 @@
     "EURUSD": {
       "ticker": "EURUSD=X",
       "daily_rows": 1298,
-      "hourly_rows": 17169,
-      "h4_rows": 4176,
+      "hourly_rows": 17185,
+      "h4_rows": 4180,
       "d1_latest": {
         "timestamp": "2026-12-29T00:00:00+00:00",
         "close": 1.0675777196884155,
@@ -30,18 +30,18 @@
         "pending_regime": ""
       },
       "h4_latest": {
-        "timestamp": "2026-12-30T04:00:00+00:00",
-        "close": 1.0624734163284302,
-        "trend": "RANGE_OR_UNCONFIRMED",
-        "base_candidate": "RANGE_OR_UNCONFIRMED",
+        "timestamp": "2026-12-30T20:00:00+00:00",
+        "close": 1.05988347530365,
+        "trend": "TRANSITION",
+        "base_candidate": "BEARISH_TREND",
         "volatility": "NORMAL",
         "momentum": "NEGATIVE",
-        "adx14": 15.388940729917131,
-        "atr_pct": 0.17282211911809373,
-        "roc20": -0.4887318027708809,
-        "transition_state": "ESTABLISHED",
+        "adx14": 20.571919984025417,
+        "atr_pct": 0.1782244726520761,
+        "roc20": -0.9962899277071502,
+        "transition_state": "DISRUPTION_PENDING",
         "established_regime": "RANGE_OR_UNCONFIRMED",
-        "pending_regime": ""
+        "pending_regime": "BEARISH_TREND"
       },
       "d1_transition_events": [
         {
@@ -666,13 +666,6 @@
         }
       ],
       "h4_transition_events": [
-        {
-          "event": "DISRUPTION_STARTED",
-          "timestamp": "2025-02-14T12:00:00+00:00",
-          "established": "RANGE_OR_UNCONFIRMED",
-          "candidate": "BULLISH_TREND",
-          "note": "First completed bar outside established regime"
-        },
         {
           "event": "REGIME_CONFIRMED",
           "timestamp": "2025-02-14T16:00:00+00:00",
@@ -2229,6 +2222,13 @@
           "new": "RANGE_OR_UNCONFIRMED",
           "confirmation_bars": 2,
           "note": "Confirmed BEARISH_TREND -> RANGE_OR_UNCONFIRMED after two consecutive candidate bars"
+        },
+        {
+          "event": "DISRUPTION_STARTED",
+          "timestamp": "2026-12-30T20:00:00+00:00",
+          "established": "RANGE_OR_UNCONFIRMED",
+          "candidate": "BEARISH_TREND",
+          "note": "First completed bar outside established regime"
         }
       ],
       "d1_history": {
@@ -16795,7 +16795,7 @@
     },
     "SP500": {
       "ticker": "^GSPC",
-      "daily_rows": 1254,
+      "daily_rows": 1253,
       "hourly_rows": 5051,
       "h4_rows": 717,
       "d1_latest": {
@@ -16813,15 +16813,15 @@
         "pending_regime": ""
       },
       "h4_latest": {
-        "timestamp": "2026-12-29T20:00:00+00:00",
-        "close": 7393.85986328125,
+        "timestamp": "2026-12-30T20:00:00+00:00",
+        "close": 7322.1298828125,
         "trend": "RANGE_OR_UNCONFIRMED",
         "base_candidate": "RANGE_OR_UNCONFIRMED",
         "volatility": "INSUFFICIENT_DATA",
-        "momentum": "POSITIVE",
-        "adx14": 20.169443543091653,
-        "atr_pct": 1.2841919353930855,
-        "roc20": 3.1049149640849816,
+        "momentum": "NEGATIVE",
+        "adx14": 19.260766734192224,
+        "atr_pct": 1.2950830709006895,
+        "roc20": -0.3795889698310462,
         "transition_state": "ESTABLISHED",
         "established_regime": "RANGE_OR_UNCONFIRMED",
         "pending_regime": ""
@@ -32251,7 +32251,7 @@
     }
   },
   "cross_asset": {
-    "generated_at_utc": "2026-12-30T07:10:46.577142+00:00",
+    "generated_at_utc": "2026-12-30T23:35:52.676542+00:00",
     "methodology": {
       "frequency": "D1",
       "returns": "Close-to-close percentage returns",
@@ -32329,7 +32329,7 @@
         "correlation_60d": 0.3373
       },
       "SP500": {
-        "observations": 1252,
+        "observations": 1251,
         "correlation_20d": -0.2612,
         "correlation_60d": -0.2074
       },
