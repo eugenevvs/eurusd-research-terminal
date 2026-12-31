@@ -1,83 +1,83 @@
 {
-  "generated_at_utc": "2026-12-30T23:35:51.353719+00:00",
+  "generated_at_utc": "2026-12-31T07:13:58.003339+00:00",
   "version": "1.0",
   "instrument": "EURUSD",
   "status": "OK",
   "scope": "LATEST_COMPLETED_BARS",
   "timeframes": {
     "D1": {
-      "timestamp": "2026-12-29T00:00:00+00:00",
+      "timestamp": "2026-12-30T00:00:00+00:00",
       "bars_used": 1298,
-      "close": 1.067578,
+      "close": 1.062925,
       "moving_averages": {
-        "sma20": 1.077204,
-        "sma50": 1.097155,
-        "sma90": 1.117941,
+        "sma20": 1.075936,
+        "sma50": 1.095982,
+        "sma90": 1.116786,
         "structure": "BEARISH_STACK"
       },
       "bollinger": {
         "period": 20,
         "std_dev": 2.0,
-        "middle": 1.077204,
-        "upper": 1.092492,
-        "lower": 1.061916,
-        "width_pct": 2.838414,
-        "percent_b": 0.185165
+        "middle": 1.075936,
+        "upper": 1.091539,
+        "lower": 1.060332,
+        "width_pct": 2.900413,
+        "percent_b": 0.083086
       },
       "atr": {
         "period": 14,
-        "value": 0.006522,
-        "percent": 0.610893
+        "value": 0.006618,
+        "percent": 0.622655
       },
       "adx": {
         "period": 14,
-        "value": 53.059765,
-        "plus_di": 6.523749,
-        "minus_di": 24.039651,
+        "value": 53.768256,
+        "plus_di": 5.969359,
+        "minus_di": 26.278834,
         "state": "STRONG_TREND"
       },
       "stochastic": {
         "parameters": "14,3,3",
-        "k": 11.404094,
-        "d": 12.010795,
+        "k": 13.609819,
+        "d": 12.309432,
         "zone": "OVERSOLD"
       }
     },
     "H4": {
-      "timestamp": "2026-12-30T20:00:00+00:00",
-      "bars_used": 4180,
-      "close": 1.059883,
+      "timestamp": "2026-12-31T04:00:00+00:00",
+      "bars_used": 4191,
+      "close": 1.059434,
       "moving_averages": {
-        "sma20": 1.066148,
-        "sma50": 1.068396,
-        "sma90": 1.072747,
+        "sma20": 1.065036,
+        "sma50": 1.067922,
+        "sma90": 1.072146,
         "structure": "BEARISH_STACK"
       },
       "bollinger": {
         "period": 20,
         "std_dev": 2.0,
-        "middle": 1.066148,
-        "upper": 1.07287,
-        "lower": 1.059427,
-        "width_pct": 1.260978,
-        "percent_b": 0.03399
+        "middle": 1.065036,
+        "upper": 1.071966,
+        "lower": 1.058106,
+        "width_pct": 1.301359,
+        "percent_b": 0.095807
       },
       "atr": {
         "period": 14,
-        "value": 0.001889,
-        "percent": 0.178224
+        "value": 0.00183,
+        "percent": 0.172781
       },
       "adx": {
         "period": 14,
-        "value": 20.57192,
-        "plus_di": 12.438392,
-        "minus_di": 29.314865,
+        "value": 23.83116,
+        "plus_di": 11.067529,
+        "minus_di": 29.931967,
         "state": "TRENDING"
       },
       "stochastic": {
         "parameters": "14,3,3",
-        "k": 7.487524,
-        "d": 7.567559,
+        "k": 3.331875,
+        "d": 6.614538,
         "zone": "OVERSOLD"
       }
     }
