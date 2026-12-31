@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-31T07:13:55.977461+00:00",
+  "generated_at_utc": "2026-12-31T20:09:49.568015+00:00",
   "methodology_version": "2.1-cross-asset",
   "note": "Research prototype. D1 is primary; H4 is secondary confirmation. Labels are descriptive, not trading signals.",
   "methodology": {
@@ -13,8 +13,8 @@
     "EURUSD": {
       "ticker": "EURUSD=X",
       "daily_rows": 1298,
-      "hourly_rows": 17232,
-      "h4_rows": 4191,
+      "hourly_rows": 17245,
+      "h4_rows": 4195,
       "d1_latest": {
         "timestamp": "2026-12-30T00:00:00+00:00",
         "close": 1.062925100326538,
@@ -30,15 +30,15 @@
         "pending_regime": ""
       },
       "h4_latest": {
-        "timestamp": "2026-12-31T04:00:00+00:00",
-        "close": 1.0594342947006226,
+        "timestamp": "2026-12-31T20:00:00+00:00",
+        "close": 1.0547411441802979,
         "trend": "BEARISH_TREND",
         "base_candidate": "BEARISH_TREND",
         "volatility": "NORMAL",
         "momentum": "NEGATIVE",
-        "adx14": 23.831159676661873,
-        "atr_pct": 0.17278086295086298,
-        "roc20": -1.0488367098192786,
+        "adx14": 28.308617653066396,
+        "atr_pct": 0.20650582846635326,
+        "roc20": -1.2445926402648744,
         "transition_state": "ESTABLISHED",
         "established_regime": "BEARISH_TREND",
         "pending_regime": ""
@@ -16796,8 +16796,8 @@
     "SP500": {
       "ticker": "^GSPC",
       "daily_rows": 1254,
-      "hourly_rows": 5069,
-      "h4_rows": 720,
+      "hourly_rows": 5067,
+      "h4_rows": 719,
       "d1_latest": {
         "timestamp": "2026-12-30T00:00:00+00:00",
         "close": 7331.43994140625,
@@ -32258,7 +32258,7 @@
     }
   },
   "cross_asset": {
-    "generated_at_utc": "2026-12-31T07:13:59.002098+00:00",
+    "generated_at_utc": "2026-12-31T20:09:53.307701+00:00",
     "methodology": {
       "frequency": "D1",
       "returns": "Close-to-close percentage returns",
