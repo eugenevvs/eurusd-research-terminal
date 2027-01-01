@@ -1,5 +1,5 @@
 source_file,observations,first_timestamp,last_timestamp,raw_label_changes,raw_changes_per_100_bars,confirmed_regime_changes,confirmed_changes_per_100_bars,raw_label_episode_count,established_regime_episode_count,short_raw_episodes_1_to_2_bars,note
-eurusd_d1.csv,1099,2022-10-06T00:00:00+00:00,2026-12-30T00:00:00+00:00,84,7.643,33,3.003,85,34,52,Descriptive counts only; no predictive or profitability inference.
-eurusd_h4.csv,3996,2024-05-02T12:00:00+00:00,2026-12-31T20:00:00+00:00,342,8.559,127,3.178,343,128,196,Descriptive counts only; no predictive or profitability inference.
-sp500_d1.csv,1055,2022-10-17T00:00:00+00:00,2026-12-30T00:00:00+00:00,93,8.815,37,3.507,94,38,55,Descriptive counts only; no predictive or profitability inference.
-sp500_h4.csv,520,2024-11-19T20:00:00+00:00,2026-12-30T20:00:00+00:00,24,4.615,10,1.923,25,11,15,Descriptive counts only; no predictive or profitability inference.
+eurusd_d1.csv,1099,2022-10-07T00:00:00+00:00,2026-12-31T00:00:00+00:00,84,7.643,33,3.003,85,34,52,Descriptive counts only; no predictive or profitability inference.
+eurusd_h4.csv,3976,2024-05-03T08:00:00+00:00,2026-12-31T20:00:00+00:00,338,8.501,125,3.144,339,126,193,Descriptive counts only; no predictive or profitability inference.
+sp500_d1.csv,1055,2022-10-18T00:00:00+00:00,2026-12-31T00:00:00+00:00,94,8.91,38,3.602,95,39,56,Descriptive counts only; no predictive or profitability inference.
+sp500_h4.csv,518,2024-11-19T20:00:00+00:00,2026-12-31T20:00:00+00:00,24,4.633,10,1.931,25,11,15,Descriptive counts only; no predictive or profitability inference.
